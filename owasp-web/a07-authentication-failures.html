@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A07:2025 Authentication Failures — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP Web App Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Authentication Failures</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">A07:2025 · RANK #7</span>
+    <h1>Authentication Failures</h1>
+    <p class="rank-change">Unchanged at #7 since 2021, with a minor name adjustment to better represent its scope.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">36</span><span class="label">CWEs Mapped</span></div>
+    <div class="stat-box"><span class="value">15.80%</span><span class="label">Max Incidence</span></div>
+    <div class="stat-box"><span class="value">1.12M+</span><span class="label">Total Occurrences</span></div>
+    <div class="stat-box"><span class="value">7,147</span><span class="label">Total CVEs</span></div>
+    <div class="stat-box"><span class="value">4.44</span><span class="label">Avg Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>📖 What It Is</h2>
+      <p>This failure occurs when an attacker tricks a system into recognizing an invalid or incorrect user as legitimate. Contributing weaknesses include:</p>
+      <ul>
+        <li>Susceptibility to credential stuffing and hybrid password attacks</li>
+        <li>Permitting brute-force attempts; allowing weak or default passwords</li>
+        <li>Enabling account creation with already-breached credentials</li>
+        <li>Insecure recovery methods, like knowledge-based security questions</li>
+        <li>Storing passwords in plain text or with weak hashes; missing MFA</li>
+        <li>Insecure session identifier handling — e.g. exposure in URLs, reuse after login</li>
+        <li>Improper session/token invalidation at logout</li>
+        <li>Failure to validate credential scope/audience, such as JWT <code>aud</code>/<code>iss</code> claims</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🎯 Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Credential Stuffing &amp; Password Spraying</span>
+        <p>Attackers use breached credential lists, including hybrid stuffing or password spraying where passwords are incrementally adjusted (e.g. "Winter2025" to "Winter2026"). Without automated-threat defenses, the app becomes a password oracle.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Password-Only Auth</span>
+        <p>Password-only authentication remains the primary cause of successful attacks. Legacy practices like forced password rotation often backfire, encouraging weak or reused passwords.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Session Timeout Failures</span>
+        <p>Improper session timeout handling allows attacks when users walk away from public computers without logging out, or when SSO lacks Single Logout, leaving linked systems still authenticated.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🛡️ Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Enforce multi-factor authentication wherever feasible</li>
+        <li>Never ship default credentials, especially for admin accounts</li>
+        <li>Check passwords against the top 10,000 worst passwords list and breach databases (e.g. haveibeenpwned.com)</li>
+        <li>Align password policies with NIST 800-63b guidance on memorized secrets</li>
+        <li>Avoid forced rotation unless a breach is suspected or confirmed</li>
+        <li>Use identical messaging for all login outcomes to prevent username enumeration</li>
+        <li>Limit/delay failed login attempts without enabling denial-of-service; log and alert on suspected attacks</li>
+        <li>Use secure, server-side session management with high-entropy IDs generated post-login</li>
+        <li>Prefer established, well-tested auth/session systems over custom-built solutions</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🏷️ Mapped CWEs</h2>
+      <div class="cwe-tags">
+        <span>CWE-259 Hard-coded Password</span>
+        <span>CWE-287 Improper Authentication</span>
+        <span>CWE-297 Certificate Host Mismatch</span>
+        <span>CWE-384 Session Fixation</span>
+        <span>CWE-521 Weak Password Requirements</span>
+        <span>CWE-613 Insufficient Session Expiration</span>
+        <span>CWE-798 Hard-coded Credentials</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="a06-insecure-design.html"><span class="dir">← Prev</span><span class="name">A06: Insecure Design</span></a>
+    <a class="next" href="a08-software-data-integrity-failures.html"><span class="dir">Next →</span><span class="name">A08: Software or Data Integrity Failures</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

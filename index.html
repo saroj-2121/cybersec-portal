@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VulnPedia — Cybersecurity Knowledge Base</title>
+  <meta name="description" content="A curated knowledge base of OWASP Top 10 vulnerabilities across Web, API, LLM, and Automotive security." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Vuln<span>Pedia</span></div>
+      <ul class="nav-links">
+        <li><a href="owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="owasp-api/index.html">API Top 10</a></li>
+        <li><a href="owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Welcome to <span class="highlight">VulnPedia</span></h1>
+    <p class="hero-subtitle">Your One stop destination for learning about Cyber Security</p>
+  </section>
+
+  <section class="categories">
+    <a class="card" href="owasp-web/index.html">
+      <span class="icon">🌐</span>
+      <h3>OWASP Web App Top 10</h3>
+      <p>The most critical security risks to web applications — injection, broken auth, XSS, and more.</p>
+      <span class="count">10 VULNERABILITIES</span>
+    </a>
+
+    <a class="card" href="owasp-api/index.html">
+      <span class="icon">🔌</span>
+      <h3>OWASP API Top 10</h3>
+      <p>Security risks unique to APIs — broken object level authorization, excessive data exposure, and more.</p>
+      <span class="count">10 VULNERABILITIES</span>
+    </a>
+
+    <a class="card" href="owasp-llm/index.html">
+      <span class="icon">🤖</span>
+      <h3>OWASP LLM Top 10</h3>
+      <p>Emerging risks in LLM-powered applications — prompt injection, insecure output handling, and more.</p>
+      <span class="count">10 VULNERABILITIES</span>
+    </a>
+
+    <a class="card" href="owasp-automotive/index.html">
+      <span class="icon">🚗</span>
+      <h3>OWASP Automotive Top 10</h3>
+      <p>Security risks in connected vehicle systems — ECU attacks, CAN bus exploits, and more.</p>
+      <span class="count">10 VULNERABILITIES</span>
+    </a>
+  </section>
+
+  <section class="intro">
+    <h2>Why this exists</h2>
+    <ul class="intro-list">
+      <li>A clear, practical reference for understanding the most critical security vulnerabilities across Web Applications, APIs, LLMs, and Automotive systems — built for learners, testers, and defenders.</li>
+      <li>VulnPedia breaks down each vulnerability class into plain-English definitions, real attack flows, vulnerable vs. secure code, and practical prevention checklists — so security concepts are easy to learn and easy to recall under interview pressure.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

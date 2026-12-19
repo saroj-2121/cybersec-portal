@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API4:2023 Unrestricted Resource Consumption — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP API Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Unrestricted Resource Consumption</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">API4:2023 · RANK #4</span>
+    <h1>Unrestricted Resource Consumption</h1>
+    <p class="rank-change">APIs that don't limit resource usage can be exploited for <strong>Denial of Service</strong> or to cause massive <strong>operational cost spikes</strong> through cloud billing abuse.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">Average</span><span class="label">Exploitability</span></div>
+    <div class="stat-box"><span class="value">Widespread</span><span class="label">Prevalence</span></div>
+    <div class="stat-box"><span class="value">Easy</span><span class="label">Detectability</span></div>
+    <div class="stat-box"><span class="value">Severe</span><span class="label">Technical Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>API requests consume network bandwidth, CPU, memory, and storage. Some resources are provided via third-party integrations billed per request (email, SMS, phone calls, biometrics validation). An API is vulnerable if at least one of these limits is missing or improperly configured:</p>
+      <ul>
+        <li>Execution timeouts</li>
+        <li>Maximum allocable memory</li>
+        <li>Maximum number of file descriptors and processes</li>
+        <li>Maximum upload file size</li>
+        <li>Number of operations per single API request (e.g., GraphQL batching)</li>
+        <li>Number of records per page returned in a single response</li>
+        <li>Third-party service provider spending limits</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — SMS Cost Exhaustion</span>
+        <p>A social network's "forgot password" flow sends SMS tokens via a third-party service charging $0.05 per call. An attacker scripts the forgot-password endpoint tens of thousands of times. The backend dutifully requests the SMS provider for each — <strong>costing the company thousands of dollars in minutes</strong>.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — GraphQL Batch Memory Exhaustion</span>
+        <p>A GraphQL endpoint allows profile picture uploads that trigger memory-intensive thumbnail generation. The API has per-request rate limiting and size checks. An attacker bypasses both by batching 999 <code>uploadPic</code> mutations in a single request — exhausting server memory and causing Denial of Service.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Cloud Storage Cost Explosion</span>
+        <p>A service allows downloading large files stored in cloud object storage. When a file grows from under 15GB (cached) to 18GB (exceeds cache limit), all clients pull directly from cloud storage. With no consumption cost alerts, the monthly bill jumps from <strong>$13 to $8,000</strong>.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Use containerization/serverless to limit memory, CPU, restarts, file descriptors, and processes</li>
+        <li>Define and enforce maximum data sizes on all incoming parameters and payloads</li>
+        <li>Implement rate limiting — restrict how often a client can interact with the API within a defined timeframe</li>
+        <li>Fine-tune rate limiting per endpoint based on business needs</li>
+        <li>Limit/throttle single-operation frequency (e.g., OTP validation, password recovery)</li>
+        <li>Implement server-side validation for parameters controlling the number of records returned</li>
+        <li>Configure spending limits for all service providers/API integrations — use billing alerts when spending limits aren't possible</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Mapped CWEs</h2>
+      <div class="cwe-tags">
+        <span>CWE-770 Allocation Without Limits or Throttling</span>
+        <span>CWE-400 Uncontrolled Resource Consumption</span>
+        <span>CWE-799 Improper Control of Interaction Frequency</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="api3-broken-object-property-level-authorization.html"><span class="dir">← Previous</span><span class="name">API3: Broken Object Property Level Authorization</span></a>
+    <a class="next" href="api5-broken-function-level-authorization.html"><span class="dir">Next →</span><span class="name">API5: Broken Function Level Authorization</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

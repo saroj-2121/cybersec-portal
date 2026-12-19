@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API1:2023 Broken Object Level Authorization — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP API Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Broken Object Level Authorization</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">API1:2023 · RANK #1</span>
+    <h1>Broken Object Level Authorization</h1>
+    <p class="rank-change">The most prevalent and easily exploitable API vulnerability. Attackers manipulate object IDs to access unauthorized data — leading to <strong>full account takeover</strong> in severe cases.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">Easy</span><span class="label">Exploitability</span></div>
+    <div class="stat-box"><span class="value">Widespread</span><span class="label">Prevalence</span></div>
+    <div class="stat-box"><span class="value">Easy</span><span class="label">Detectability</span></div>
+    <div class="stat-box"><span class="value">Moderate</span><span class="label">Technical Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>Object level authorization is an access control mechanism implemented at code level to validate that a user can only access objects they should have permission to. Every API endpoint that receives an object ID and performs any action on the object should implement authorization checks.</p>
+      <p>Failures in this mechanism typically lead to unauthorized information disclosure, modification, or destruction of all data. Comparing the user ID from a JWT token with the vulnerable ID parameter is not enough — it only covers a small subset of cases.</p>
+      <ul>
+        <li>Attackers exploit endpoints by manipulating object IDs sent in API requests</li>
+        <li>IDs can be sequential integers, UUIDs, or generic strings — found in path parameters, query strings, headers, or request payloads</li>
+        <li>This issue is extremely common because the server component usually does not fully track the client's state</li>
+        <li>Impacts include data disclosure, data loss, data manipulation, and potentially full account takeover</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — E-Commerce Revenue Leak</span>
+        <p>An e-commerce platform provides revenue charts for hosted shops via <code>/shops/{shopName}/revenue_data.json</code>. An attacker inspects browser requests, discovers the pattern, retrieves all shop names from another endpoint, and writes a script to iterate through every shop name — accessing sales data of thousands of stores.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Vehicle Hijacking via VIN</span>
+        <p>An automobile manufacturer offers remote vehicle control via mobile API. The user sends their Vehicle Identification Number (VIN) to the API. The API fails to validate that the VIN belongs to the logged-in user, creating a BOLA vulnerability. An attacker can start engines, unlock doors, and control vehicles that don't belong to them.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Cross-User Document Deletion</span>
+        <p>An online document storage service allows deleting documents via a GraphQL mutation with the document ID: <code>deleteReports(reportKeys: ["&lt;DOCUMENT_ID&gt;"])</code>. No permission check is performed — a user can delete another user's documents by simply changing the ID.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Implement a proper authorization mechanism that relies on user policies and hierarchy</li>
+        <li>Use the authorization mechanism to verify the logged-in user has permission for the requested action on every function that accesses a database record via client input</li>
+        <li>Prefer random and unpredictable values as GUIDs for records' IDs instead of sequential integers</li>
+        <li>Write tests to evaluate the vulnerability of the authorization mechanism — do not deploy changes that make the tests fail</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Mapped CWEs</h2>
+      <div class="cwe-tags">
+        <span>CWE-285 Improper Authorization</span>
+        <span>CWE-639 Authz Bypass via User-Controlled Key</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="index.html"><span class="dir">← Back</span><span class="name">API Top 10 Overview</span></a>
+    <a class="next" href="api2-broken-authentication.html"><span class="dir">Next →</span><span class="name">API2: Broken Authentication</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

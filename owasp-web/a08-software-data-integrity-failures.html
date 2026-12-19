@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A08:2025 Software or Data Integrity Failures — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP Web App Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Software or Data Integrity Failures</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">A08:2025 · RANK #8</span>
+    <h1>Software or Data Integrity Failures</h1>
+    <p class="rank-change">Holds #8, with a minor naming tweak from the 2021 version. Distinct from Software Supply Chain Failures — this focuses on lower-level trust/integrity assumptions.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">14</span><span class="label">CWEs Mapped</span></div>
+    <div class="stat-box"><span class="value">8.98%</span><span class="label">Max Incidence</span></div>
+    <div class="stat-box"><span class="value">501K+</span><span class="label">Total Occurrences</span></div>
+    <div class="stat-box"><span class="value">3,331</span><span class="label">Total CVEs</span></div>
+    <div class="stat-box"><span class="value">4.79</span><span class="label">Avg Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>📖 What It Is</h2>
+      <p>The core issue: systems fail to validate whether code or data is trustworthy before treating it as such. Examples include relying on plugins, libraries, or modules from untrusted sources and CDNs; insecure CI/CD pipelines lacking integrity checks; auto-update mechanisms that don't verify downloads before installing; and insecure deserialization of attacker-modifiable data structures.</p>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🎯 Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Untrusted DNS/Subdomain Mapping</span>
+        <p>A support provider subdomain inadvertently receives authentication cookies, enabling session hijacking.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Unsigned Firmware Updates</span>
+        <p>Routers and IoT devices without signature verification become long-term attack targets, since there's often no remediation path except a future firmware fix.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Malicious Package from Unofficial Source</span>
+        <p>A developer downloads an unsigned package from a non-standard website, which contains malicious code that executes with the app's privileges.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 4 — Insecure Deserialization</span>
+        <p>An attacker spots a Java serialization signature in a web app's data and uses deserialization scanning tools to achieve remote code execution.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🛡️ Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Use digital signatures to confirm software/data origin and integrity</li>
+        <li>Restrict dependency sources to trusted repositories — consider an internal vetted repo for high-risk environments</li>
+        <li>Establish review processes for code and configuration changes</li>
+        <li>Enforce proper segregation, access control, and configuration management within CI/CD pipelines</li>
+        <li>Never accept unsigned or unencrypted serialized data from untrusted clients without integrity verification</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🏷️ Mapped CWEs</h2>
+      <div class="cwe-tags">
+        <span>CWE-502 Deserialization of Untrusted Data</span>
+        <span>CWE-829 Inclusion of Functionality from Untrusted Control Sphere</span>
+        <span>CWE-494 Download of Code Without Integrity Check</span>
+        <span>CWE-830 Inclusion of Untrusted Web Functionality</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="a07-authentication-failures.html"><span class="dir">← Prev</span><span class="name">A07: Authentication Failures</span></a>
+    <a class="next" href="a09-security-logging-alerting-failures.html"><span class="dir">Next →</span><span class="name">A09: Security Logging and Alerting Failures</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

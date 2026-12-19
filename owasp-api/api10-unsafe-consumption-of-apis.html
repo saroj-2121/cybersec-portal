@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API10:2023 Unsafe Consumption of APIs — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP API Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Unsafe Consumption of APIs</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">API10:2023 · RANK #10</span>
+    <h1>Unsafe Consumption of APIs</h1>
+    <p class="rank-change">Developers tend to trust data from third-party APIs more than user input — especially from well-known companies. This leads to <strong>weaker security standards</strong> for input validation and sanitization of integrated API responses.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">Easy</span><span class="label">Exploitability</span></div>
+    <div class="stat-box"><span class="value">Common</span><span class="label">Prevalence</span></div>
+    <div class="stat-box"><span class="value">Average</span><span class="label">Detectability</span></div>
+    <div class="stat-box"><span class="value">Severe</span><span class="label">Technical Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>Developers generally trust data received from third-party APIs more than user input, leading to weaker security standards. The API may be vulnerable if it:</p>
+      <ul>
+        <li>Communicates with other APIs over an unencrypted channel</li>
+        <li>Fails to properly validate and sanitize data gathered from other APIs before processing or passing it downstream</li>
+        <li>Blindly follows redirections from third-party APIs</li>
+        <li>Does not limit the number of resources available to process third-party service responses</li>
+        <li>Does not implement timeouts for interactions with third-party services</li>
+      </ul>
+      <p>Successful exploitation can result in sensitive information exposure to unauthorized parties, various injection attacks, or denial of service.</p>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — SQL Injection via Third-Party Service</span>
+        <p>An API uses a third-party service to enrich user-provided business addresses. The returned data is stored in a local SQL-enabled database. An attacker stores an SQL injection payload as a business name in the third-party service. When the target API pulls the "malicious business" data, the payload executes against the database — exfiltrating data to an attacker-controlled server.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Sensitive Data Redirect</span>
+        <p>An API integrates with a third-party provider to store sensitive medical information over a secure connection. Attackers compromise the third-party API, which begins responding with <code>308 Permanent Redirect</code> pointing to <code>https://attacker.com/</code>. Because the API blindly follows third-party redirects, it repeats the same request — including sensitive user data — to the attacker's server.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — SQLi via Repository Name</span>
+        <p>An attacker creates a git repository named <code>'; drop db;--</code>. When an application integrates with this repository, it builds an SQL query using the repository name as safe input — the injection payload executes, dropping the database.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>When evaluating service providers, assess their API security posture</li>
+        <li>Ensure all API interactions happen over a secure communication channel (TLS)</li>
+        <li>Always validate and properly sanitize data received from integrated APIs before using it</li>
+        <li>Maintain an allowlist of well-known locations that integrated APIs may redirect to — do not blindly follow redirects</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Mapped CWEs</h2>
+      <div class="cwe-tags">
+        <span>CWE-20 Improper Input Validation</span>
+        <span>CWE-200 Exposure of Sensitive Info to Unauthorized Actor</span>
+        <span>CWE-319 Cleartext Transmission of Sensitive Info</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="api9-improper-inventory-management.html"><span class="dir">← Previous</span><span class="name">API9: Improper Inventory Management</span></a>
+    <a class="next" href="index.html"><span class="dir">Back to →</span><span class="name">API Top 10 Overview</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

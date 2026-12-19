@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A01:2025 Broken Access Control — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP Web App Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Broken Access Control</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">A01:2025 · RANK #1</span>
+    <h1>Broken Access Control</h1>
+    <p class="rank-change">Holds the #1 spot — unchanged. <strong>100% of applications tested</strong> showed some form of broken access control.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">40</span><span class="label">CWEs Mapped</span></div>
+    <div class="stat-box"><span class="value">20.15%</span><span class="label">Max Incidence</span></div>
+    <div class="stat-box"><span class="value">42.93%</span><span class="label">Avg Coverage</span></div>
+    <div class="stat-box"><span class="value">32,654</span><span class="label">Total CVEs</span></div>
+    <div class="stat-box"><span class="value">7.04</span><span class="label">Avg Exploitability</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>📖 What It Is</h2>
+      <p>Access control enforces policy so users can't act outside their intended permissions. When it fails, attackers can view, modify, or delete data, or perform actions reserved for other roles — including becoming an admin without ever logging in as one.</p>
+      <p>Common patterns behind this failure:</p>
+      <ul>
+        <li>Ignoring the "deny by default" principle, so restricted capabilities become broadly available</li>
+        <li>Tampering with URLs, app state, or HTML, or manipulating API calls to skip access checks</li>
+        <li>Insecure direct object references — viewing/editing another user's data via exposed IDs</li>
+        <li>APIs with missing access controls on POST, PUT, and DELETE methods</li>
+        <li>Privilege escalation — acting as an unauthenticated user or gaining admin rights</li>
+        <li>Tampering with JWTs, cookies, or hidden fields to escalate privileges</li>
+        <li>CORS misconfigurations permitting access from untrusted origins</li>
+        <li>Force browsing — guessing URLs meant only for authenticated or privileged users</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🎯 Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Parameter Tampering</span>
+        <p>A query uses an unvalidated <code>acct</code> parameter straight from the request. An attacker changes the URL value (e.g. <code>notmyacct</code>) and pulls up another user's account data because validation is missing.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Force Browsing</span>
+        <p>An admin-only endpoint like <code>admin_getappInfo</code> is reachable directly by URL. If a non-admin or unauthenticated user can load it, that's a broken access control flaw.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Client-Side-Only Controls</span>
+        <p>An app restricts access purely through front-end JavaScript. A browser-based attacker is blocked, but calling the same endpoint with <code>curl</code> bypasses the restriction entirely since there's no server-side enforcement.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🛡️ Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Default to denial; only expose public resources openly</li>
+        <li>Build access control logic once, reuse it app-wide, and minimize CORS usage</li>
+        <li>Design models around per-record ownership rather than blanket CRUD permissions</li>
+        <li>Turn off directory listing and keep sensitive files (<code>.git</code>, backups) out of web roots</li>
+        <li>Log and alert on repeated access control failures; rate-limit to blunt automated attacks</li>
+        <li>Invalidate server-side sessions on logout; keep JWTs short-lived with proper refresh/revocation</li>
+        <li>Include functional access control tests in unit and integration test suites</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🏷️ Mapped CWEs</h2>
+      <div class="cwe-tags">
+        <span>CWE-22 Path Traversal</span>
+        <span>CWE-200 Info Exposure</span>
+        <span>CWE-276 Incorrect Permissions</span>
+        <span>CWE-352 CSRF</span>
+        <span>CWE-425 Forced Browsing</span>
+        <span>CWE-601 Open Redirect</span>
+        <span>CWE-639 Authz Bypass via User-Controlled Key</span>
+        <span>CWE-862 Missing Authorization</span>
+        <span>CWE-918 SSRF</span>
+        <span>CWE-1275 SameSite Cookie Issues</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="index.html"><span class="dir">← Back</span><span class="name">Web Top 10 Overview</span></a>
+    <a class="next" href="a02-security-misconfiguration.html"><span class="dir">Next →</span><span class="name">A02: Security Misconfiguration</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

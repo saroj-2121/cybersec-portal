@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A05:2025 Injection — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP Web App Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Injection</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">A05:2025 · RANK #5</span>
+    <h1>Injection</h1>
+    <p class="rank-change"><span class="down">Moved down</span> two spots from #3. Has the <strong>greatest number of CVEs</strong> of any category, spanning 37 CWEs.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">37</span><span class="label">CWEs Mapped</span></div>
+    <div class="stat-box"><span class="value">13.77%</span><span class="label">Max Incidence</span></div>
+    <div class="stat-box"><span class="value">1.4M+</span><span class="label">Total Occurrences</span></div>
+    <div class="stat-box"><span class="value">62,445</span><span class="label">Total CVEs</span></div>
+    <div class="stat-box"><span class="value">100%</span><span class="label">App Coverage</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>📖 What It Is</h2>
+      <p>An injection flaw occurs when untrusted user input is sent to an interpreter — browser, database, command line — and causes it to execute parts of that input as commands. Two sub-types dominate the data: <strong>Cross-Site Scripting (XSS)</strong>, high frequency/low impact with 30,000+ CVEs, and <strong>SQL Injection</strong>, low frequency/high impact with 14,000+ CVEs.</p>
+      <p>Apps become vulnerable when:</p>
+      <ul>
+        <li>Input isn't validated, filtered, or sanitized</li>
+        <li>Dynamic queries or non-parameterized calls skip context-aware escaping</li>
+        <li>ORM search parameters use unsanitized data, risking exposure of extra sensitive records</li>
+        <li>Hostile data is concatenated directly into SQL or shell commands</li>
+      </ul>
+      <p>A related, emerging class: <strong>prompt injection</strong> in LLMs — see the OWASP LLM Top 10 for that breakdown.</p>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🎯 Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — SQL Injection</span>
+        <p>A query built by concatenating an <code>id</code> parameter is manipulated via input like <code>' OR '1'='1</code>, which changes the meaning of the query to return every record in the accounts table.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — HQL/Framework Injection</span>
+        <p>Even Hibernate Query Language isn't safe — input such as <code>' OR custID IS NOT NULL OR custID='</code> can bypass filters, despite HQL having fewer dangerous functions than raw SQL.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — OS Command Injection</span>
+        <p>A <code>domain</code> parameter fed into <code>nslookup</code> gets hijacked with <code>example.com; cat /etc/passwd</code> to run arbitrary commands on the host.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🛡️ Prevention &amp; Mitigation</h2>
+      <p>The core principle: keep data separate from commands and queries.</p>
+      <ul class="checklist">
+        <li>Use safe APIs, parameterized interfaces, or ORM tools instead of calling interpreters directly</li>
+        <li>Remember stored procedures aren't automatically safe — PL/SQL or T-SQL can still be vulnerable if they concatenate data</li>
+        <li>Apply positive server-side input validation where separation isn't fully possible</li>
+        <li>Escape special characters per interpreter syntax for any residual dynamic queries</li>
+        <li>Never let users control structural elements like table or column names</li>
+        <li>Use SAST/DAST/IAST tooling and fuzzing in CI/CD to catch injection points early</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🏷️ Mapped CWEs</h2>
+      <div class="cwe-tags">
+        <span>CWE-79 XSS</span>
+        <span>CWE-89 SQL Injection</span>
+        <span>CWE-78 OS Command Injection</span>
+        <span>CWE-90 LDAP Injection</span>
+        <span>CWE-917 Expression Language Injection</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="a04-cryptographic-failures.html"><span class="dir">← Prev</span><span class="name">A04: Cryptographic Failures</span></a>
+    <a class="next" href="a06-insecure-design.html"><span class="dir">Next →</span><span class="name">A06: Insecure Design</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+:root {
+  --bg: #0d1117;
+  --bg-alt: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-dim: #8b949e;
+  --accent: #39ff88;
+  --accent-dim: #2ea043;
+  --danger: #ff4d6d;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "SF Mono", "Fira Code", Consolas, monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Header / Nav */
+header {
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+}
+
+.logo {
+  font-family: var(--mono);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+}
+
+.logo span {
+  color: var(--text);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.8rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+#theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+#theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+/* Hero */
+.hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 3rem;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.hero h1 .highlight {
+  color: var(--accent);
+}
+
+.hero-subtitle {
+  font-size: 1.3rem !important;
+  color: var(--text) !important;
+  font-weight: 500;
+  margin-bottom: 1.2rem !important;
+}
+
+.hero p {
+  color: var(--text-dim);
+  font-size: 1.15rem;
+  max-width: 650px;
+  margin: 0 auto 1.5rem;
+}
+
+.hero-tag {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--accent-dim);
+  background: rgba(57, 255, 136, 0.08);
+  border: 1px solid rgba(57, 255, 136, 0.25);
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 20px;
+  margin-bottom: 1.2rem;
+}
+
+/* Category Grid */
+.categories {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.8rem;
+  transition: transform 0.2s, border-color 0.2s;
+  display: block;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.card .icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.card h3 {
+  color: var(--text);
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.card .count {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--accent-dim);
+}
+
+/* Intro section */
+.intro {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.intro h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.8rem;
+  color: var(--accent);
+}
+
+.intro p {
+  color: var(--text-dim);
+}
+
+.intro-list {
+  list-style: none;
+  text-align: left;
+  color: var(--text-dim);
+}
+
+.intro-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.intro-list li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+/* Light theme override */
+body.light {
+  --bg: #f6f8fa;
+  --bg-alt: #ffffff;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --text-dim: #57606a;
+  --accent: #1a7f37;
+  --accent-dim: #116329;
+}
+
+@media (max-width: 600px) {
+  .nav-links {
+    display: none;
+  }
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+}
+
+/* ============ Breadcrumb ============ */
+.breadcrumb {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.2rem 1.5rem 0;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.breadcrumb a {
+  color: var(--text-dim);
+}
+
+.breadcrumb a:hover {
+  color: var(--accent);
+}
+
+.breadcrumb .sep {
+  margin: 0 0.4rem;
+  opacity: 0.5;
+}
+
+.breadcrumb .current {
+  color: var(--accent);
+}
+
+/* ============ Category Index Page ============ */
+.page-hero {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 1rem;
+  text-align: center;
+}
+
+.page-hero h1 {
+  font-size: 2.1rem;
+  margin-bottom: 0.6rem;
+}
+
+.page-hero h1 .emoji {
+  margin-right: 0.5rem;
+}
+
+.page-hero p {
+  color: var(--text-dim);
+  font-size: 1.05rem;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.year-tag {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--accent-dim);
+  background: rgba(57, 255, 136, 0.08);
+  border: 1px solid rgba(57, 255, 136, 0.25);
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+}
+
+.vuln-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.3rem;
+}
+
+.vuln-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-dim);
+  border-radius: 10px;
+  padding: 1.5rem 1.6rem;
+  display: block;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.vuln-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  border-left-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(57, 255, 136, 0.08);
+  text-decoration: none;
+}
+
+.vuln-card .vuln-code {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.vuln-card h3 {
+  color: var(--text);
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+  line-height: 1.35;
+}
+
+.vuln-card p {
+  color: var(--text-dim);
+  font-size: 0.88rem;
+}
+
+.vuln-card .rank-pill {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.3rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  background: rgba(57, 255, 136, 0.1);
+  color: var(--accent);
+  border-radius: 20px;
+  padding: 0.2rem 0.6rem;
+}
+
+/* ============ Vulnerability Detail Page ============ */
+.vuln-detail-header {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 1.5rem;
+}
+
+.vuln-detail-header .vuln-code-badge {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--bg);
+  background: var(--accent);
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 6px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.vuln-detail-header h1 {
+  font-size: 2.1rem;
+  margin-bottom: 0.8rem;
+  line-height: 1.25;
+}
+
+.vuln-detail-header .rank-change {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.vuln-detail-header .rank-change .up { color: var(--danger); }
+.vuln-detail-header .rank-change .down { color: var(--accent); }
+
+.stat-strip {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.9rem;
+}
+
+.stat-box {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  text-align: center;
+}
+
+.stat-box .value {
+  font-family: var(--mono);
+  font-size: 1.3rem;
+  color: var(--accent);
+  font-weight: 700;
+  display: block;
+}
+
+.stat-box .label {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.vuln-body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 4rem;
+}
+
+.vuln-section {
+  margin-bottom: 2.2rem;
+}
+
+.vuln-section h2 {
+  font-size: 1.3rem;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vuln-section p {
+  color: var(--text-dim);
+  margin-bottom: 0.8rem;
+}
+
+.vuln-section ul {
+  padding-left: 1.2rem;
+  color: var(--text-dim);
+}
+
+.vuln-section ul li {
+  margin-bottom: 0.55rem;
+}
+
+.vuln-section ul.checklist {
+  list-style: none;
+  padding-left: 0;
+}
+
+.vuln-section ul.checklist li {
+  position: relative;
+  padding-left: 1.6rem;
+}
+
+.vuln-section ul.checklist li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.scenario-box {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--danger);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.scenario-box .scenario-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--danger);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.scenario-box p {
+  color: var(--text);
+  font-size: 0.92rem;
+  margin-bottom: 0;
+}
+
+code, .inline-code {
+  font-family: var(--mono);
+  background: rgba(57, 255, 136, 0.1);
+  color: var(--accent);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+
+.cwe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cwe-tags span {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+}
+
+.vuln-pagination {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.vuln-pagination a {
+  flex: 1;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  color: var(--text);
+  transition: border-color 0.2s;
+}
+
+.vuln-pagination a:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.vuln-pagination a.next {
+  text-align: right;
+}
+
+.vuln-pagination .dir {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.3rem;
+}
+
+.vuln-pagination a .name {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 600px) {
+  .vuln-pagination {
+    flex-direction: column;
+  }
+}

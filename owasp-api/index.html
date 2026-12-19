@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OWASP API Top 10 — VulnPedia</title>
+  <meta name="description" content="OWASP API Security Top 10:2023 — the most critical security risks to APIs, explained end-to-end." />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+  </nav>
+
+  <section class="page-hero">
+    <span class="year-tag">OWASP API SECURITY : 2023</span>
+    <h1><span class="emoji">🔌</span>OWASP API Security Top 10 Vulnerabilities</h1>
+    <p>
+      The most critical security risks specific to APIs, ranked by exploitability,
+      prevalence, and impact. Click any card for the full breakdown — description,
+      attack scenarios, and prevention guidance.
+    </p>
+  </section>
+
+  <section class="vuln-grid">
+    <a class="vuln-card" href="api1-broken-object-level-authorization.html">
+      <span class="rank-pill">#1</span>
+      <span class="vuln-code">API1:2023</span>
+      <h3>Broken Object Level Authorization</h3>
+      <p>Attackers manipulate object IDs in API requests to access data belonging to other users.</p>
+    </a>
+
+    <a class="vuln-card" href="api2-broken-authentication.html">
+      <span class="rank-pill">#2</span>
+      <span class="vuln-code">API2:2023</span>
+      <h3>Broken Authentication</h3>
+      <p>Weak or flawed authentication mechanisms let attackers impersonate legitimate users or bypass login entirely.</p>
+    </a>
+
+    <a class="vuln-card" href="api3-broken-object-property-level-authorization.html">
+      <span class="rank-pill">#3</span>
+      <span class="vuln-code">API3:2023</span>
+      <h3>Broken Object Property Level Authorization</h3>
+      <p>APIs expose sensitive object properties or allow users to modify properties they shouldn't access.</p>
+    </a>
+
+    <a class="vuln-card" href="api4-unrestricted-resource-consumption.html">
+      <span class="rank-pill">#4</span>
+      <span class="vuln-code">API4:2023</span>
+      <h3>Unrestricted Resource Consumption</h3>
+      <p>Missing rate limits and resource constraints let attackers exhaust server resources or inflate operational costs.</p>
+    </a>
+
+    <a class="vuln-card" href="api5-broken-function-level-authorization.html">
+      <span class="rank-pill">#5</span>
+      <span class="vuln-code">API5:2023</span>
+      <h3>Broken Function Level Authorization</h3>
+      <p>Regular users access admin endpoints or perform privileged actions due to missing function-level access checks.</p>
+    </a>
+
+    <a class="vuln-card" href="api6-unrestricted-access-to-sensitive-business-flows.html">
+      <span class="rank-pill">#6</span>
+      <span class="vuln-code">API6:2023</span>
+      <h3>Unrestricted Access to Sensitive Business Flows</h3>
+      <p>Automated abuse of business-critical flows like purchasing, booking, or referrals causes real financial harm.</p>
+    </a>
+
+    <a class="vuln-card" href="api7-server-side-request-forgery.html">
+      <span class="rank-pill">#7</span>
+      <span class="vuln-code">API7:2023</span>
+      <h3>Server Side Request Forgery</h3>
+      <p>APIs fetch user-supplied URLs without validation, letting attackers probe internal services and cloud metadata.</p>
+    </a>
+
+    <a class="vuln-card" href="api8-security-misconfiguration.html">
+      <span class="rank-pill">#8</span>
+      <span class="vuln-code">API8:2023</span>
+      <h3>Security Misconfiguration</h3>
+      <p>Insecure defaults, missing patches, overly permissive CORS, and verbose errors expose APIs to trivial attacks.</p>
+    </a>
+
+    <a class="vuln-card" href="api9-improper-inventory-management.html">
+      <span class="rank-pill">#9</span>
+      <span class="vuln-code">API9:2023</span>
+      <h3>Improper Inventory Management</h3>
+      <p>Forgotten API versions, undocumented endpoints, and untracked data flows expand the attack surface silently.</p>
+    </a>
+
+    <a class="vuln-card" href="api10-unsafe-consumption-of-apis.html">
+      <span class="rank-pill">#10</span>
+      <span class="vuln-code">API10:2023</span>
+      <h3>Unsafe Consumption of APIs</h3>
+      <p>Trusting third-party API responses without validation opens the door to injection, data leaks, and redirects.</p>
+    </a>
+  </section>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

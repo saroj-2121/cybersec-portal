@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API9:2023 Improper Inventory Management — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP API Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Improper Inventory Management</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">API9:2023 · RANK #9</span>
+    <h1>Improper Inventory Management</h1>
+    <p class="rank-change">Forgotten API versions, undocumented endpoints, and unmonitored data flows silently expand the attack surface. Attackers gain access via <strong>old API versions with weaker security</strong> or untracked third-party data sharing.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">Easy</span><span class="label">Exploitability</span></div>
+    <div class="stat-box"><span class="value">Widespread</span><span class="label">Prevalence</span></div>
+    <div class="stat-box"><span class="value">Average</span><span class="label">Detectability</span></div>
+    <div class="stat-box"><span class="value">Moderate</span><span class="label">Technical Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>The sprawling, connected nature of APIs and modern applications creates new challenges. Organizations need full visibility into their own APIs and how they store or share data with external third parties. Running multiple API versions demands additional management resources and expands the attack surface.</p>
+      <h3 style="color:var(--text);font-size:1rem;margin:1rem 0 0.5rem;">Documentation Blindspot — vulnerable if:</h3>
+      <ul>
+        <li>The purpose of an API host is unclear — which environment it runs in, who has network access, which version is running</li>
+        <li>No documentation exists, or existing documentation is not updated</li>
+        <li>No retirement plan exists for each API version</li>
+        <li>The host's inventory is missing or outdated</li>
+      </ul>
+      <h3 style="color:var(--text);font-size:1rem;margin:1rem 0 0.5rem;">Data Flow Blindspot — vulnerable if:</h3>
+      <ul>
+        <li>A sensitive data flow exists where the API shares data with a third party without business justification or approval</li>
+        <li>There is no inventory or visibility of the flow</li>
+        <li>There is no deep visibility of which type of sensitive data is shared</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Beta API Bypasses Rate Limiting</span>
+        <p>A social network implemented rate limiting to block brute-force attacks on password reset tokens. The rate limiter was a separate component between the client and the production API. A researcher discovered a beta API host (<code>beta.api.socialnetwork.owasp.org</code>) running the same API — but without the rate-limiting component. The researcher could reset any user's password by brute-forcing the 6-digit token.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Third-Party Data Leak (50M Users)</span>
+        <p>A social network allows independent app developers to integrate via a consent flow that shares user personal information. The data flow was neither sufficiently restrictive nor properly monitored — apps could access not just the consenting user's data but also their friends' private information. A malicious consulting firm obtained consent from 270,000 users and exploited this to access <strong>50 million users' private information</strong>, later selling it for malicious purposes.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Inventory all API hosts — document the environment (prod, staging, test, dev), network access (public, internal, partners), and API version</li>
+        <li>Inventory integrated services — document their role, data exchanged (data flow), and sensitivity levels</li>
+        <li>Document all API aspects — authentication, errors, redirects, rate limiting, CORS policy, and all endpoints with parameters</li>
+        <li>Generate documentation automatically using open standards — include documentation builds in CI/CD pipelines</li>
+        <li>Restrict API documentation access to those authorized to use the API</li>
+        <li>Use API-security-specific external protection for all exposed versions, not just the current production version</li>
+        <li>Avoid using production data with non-production API deployments — if unavoidable, give those endpoints the same security treatment</li>
+        <li>Perform risk analysis when newer versions include security improvements to decide whether to backport fixes or retire the older version</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Mapped CWEs</h2>
+      <div class="cwe-tags">
+        <span>CWE-1059 Incomplete Documentation</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="api8-security-misconfiguration.html"><span class="dir">← Previous</span><span class="name">API8: Security Misconfiguration</span></a>
+    <a class="next" href="api10-unsafe-consumption-of-apis.html"><span class="dir">Next →</span><span class="name">API10: Unsafe Consumption of APIs</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API5:2023 Broken Function Level Authorization — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP API Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Broken Function Level Authorization</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">API5:2023 · RANK #5</span>
+    <h1>Broken Function Level Authorization</h1>
+    <p class="rank-change">APIs are more structured and predictable than web apps, making it easier to discover administrative endpoints. Flaws allow attackers to access <strong>unauthorized functionality</strong> including admin operations.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">Easy</span><span class="label">Exploitability</span></div>
+    <div class="stat-box"><span class="value">Common</span><span class="label">Prevalence</span></div>
+    <div class="stat-box"><span class="value">Easy</span><span class="label">Detectability</span></div>
+    <div class="stat-box"><span class="value">Severe</span><span class="label">Technical Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>This vulnerability involves attackers sending legitimate API calls to endpoints they should not have access to — as anonymous users or regular non-privileged users. Authorization checks for functions are typically managed through configuration or code, and implementing proper checks is confusing because modern applications contain many types of roles, groups, and complex user hierarchies.</p>
+      <p>Key questions to identify this vulnerability:</p>
+      <ul>
+        <li>Can a regular user access administrative endpoints?</li>
+        <li>Can a user perform sensitive actions by simply changing the HTTP method (e.g., from <code>GET</code> to <code>DELETE</code>)?</li>
+        <li>Can a user from group X access a function exposed only to group Y by guessing the endpoint URL (e.g., <code>/api/v1/users/export_all</code>)?</li>
+      </ul>
+      <p>Don't assume an endpoint is regular or administrative only based on the URL path — admin endpoints are commonly found under regular paths like <code>/api/users</code>, not just under <code>/api/admins</code>.</p>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Self-Invite as Admin</span>
+        <p>During registration for an invite-only app, the mobile app calls <code>GET /api/invites/{invite_guid}</code>. An attacker changes the HTTP method and endpoint to <code>POST /api/invites/new</code> — an admin-only endpoint with no function-level authorization checks. The attacker creates an invite with <code>"role": "admin"</code> and uses it to gain full system access.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Educated Guess to Admin Endpoint</span>
+        <p>An API has an admin-only endpoint <code>GET /api/admin/v1/users/all</code> that returns all user details. An attacker who learned the API structure takes an educated guess and accesses this endpoint, which has no function-level authorization checks — exposing sensitive details of all application users.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Implement a consistent, easy-to-analyze authorization module invoked from all business functions — deny all access by default</li>
+        <li>Review API endpoints against function level authorization flaws, keeping in mind the business logic and groups hierarchy</li>
+        <li>Ensure all administrative controllers inherit from an administrative abstract controller that implements authorization checks based on user group/role</li>
+        <li>Ensure administrative functions inside regular controllers implement authorization checks based on user group and role</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Mapped CWEs</h2>
+      <div class="cwe-tags">
+        <span>CWE-285 Improper Authorization</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="api4-unrestricted-resource-consumption.html"><span class="dir">← Previous</span><span class="name">API4: Unrestricted Resource Consumption</span></a>
+    <a class="next" href="api6-unrestricted-access-to-sensitive-business-flows.html"><span class="dir">Next →</span><span class="name">API6: Unrestricted Access to Sensitive Business Flows</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

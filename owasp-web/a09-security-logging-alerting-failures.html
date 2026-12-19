@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A09:2025 Security Logging and Alerting Failures — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP Web App Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Security Logging and Alerting Failures</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">A09:2025 · RANK #9</span>
+    <h1>Security Logging and Alerting Failures</h1>
+    <p class="rank-change">Voted in by community survey for the third time — hard to detect through CVE data alone, but catastrophic when breaches go unnoticed.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">5</span><span class="label">CWEs Mapped</span></div>
+    <div class="stat-box"><span class="value">11.33%</span><span class="label">Max Incidence</span></div>
+    <div class="stat-box"><span class="value">723</span><span class="label">Total CVEs</span></div>
+    <div class="stat-box"><span class="value">2.65</span><span class="label">Avg Impact</span></div>
+    <div class="stat-box"><span class="value">3.91%</span><span class="label">Avg Incidence</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>📖 What It Is</h2>
+      <p>Failures arise when systems lack effective detection and response capability. Root causes include:</p>
+      <ul>
+        <li>Inconsistent logging of key events — logins, failed logins, high-value transactions</li>
+        <li>Logs not protected from tampering, or only stored locally without backup</li>
+        <li>Missing or ineffective alerting thresholds, or alerts that go unreviewed</li>
+        <li>Security tests (DAST scans) that fail to trigger any alerts</li>
+        <li>Sensitive data leakage through logs — accidentally logging PII/PHI</li>
+        <li>Logging systems vulnerable to injection due to improperly encoded log data</li>
+        <li>Alert fatigue from excessive false positives, overwhelming SOC teams</li>
+        <li>Outdated or missing incident response playbooks</li>
+      </ul>
+      <p>Since failures don't trigger alarms, breaches can persist for years before discovery — often surfacing only when an external party notices, or stolen data appears for sale.</p>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🎯 Real-World Incidents</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Children's Health Plan Breach</span>
+        <p>A lack of monitoring let an attacker alter sensitive records of more than 3.5 million children, with the breach potentially running undetected for more than seven years.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Airline Data Breach (India)</span>
+        <p>A third-party cloud provider suffered a breach exposing a decade of passenger data, including passports and credit card details, and only notified the airline after some time.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Airline Payment Breach (Europe)</span>
+        <p>Vulnerabilities in a payment application allowed harvesting of more than 400,000 customer payment records, resulting in a regulatory fine of £20 million.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🛡️ Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Log all security control failures/successes with enough context to identify suspicious accounts, retained for forensic analysis</li>
+        <li>Ensure logs are in a format consumable by log management tools and properly encoded to prevent log injection</li>
+        <li>Build an audit trail with integrity controls (e.g. append-only tables) to prevent tampering</li>
+        <li>Follow a "fail closed" principle — ensure failed transactions roll back fully</li>
+        <li>Establish monitoring use cases and response playbooks for the SOC team</li>
+        <li>Deploy honeytokens (decoy data/accounts) for high-confidence, low-noise alerts</li>
+        <li>Consider behavior analysis or AI to reduce false-positive alert rates</li>
+        <li>Adopt a recognized incident response framework such as NIST 800-61r2</li>
+      </ul>
+      <p>Tools like the ELK stack (Elasticsearch, Logstash, Kibana) or the OWASP ModSecurity Core Rule Set can support logging, correlation, and alerting.</p>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🏷️ Mapped CWEs</h2>
+      <div class="cwe-tags">
+        <span>CWE-117 Improper Output Encoding to Logs</span>
+        <span>CWE-532 Insertion of Sensitive Data into Log File</span>
+        <span>CWE-778 Insufficient Logging</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="a08-software-data-integrity-failures.html"><span class="dir">← Prev</span><span class="name">A08: Software or Data Integrity Failures</span></a>
+    <a class="next" href="a10-mishandling-exceptional-conditions.html"><span class="dir">Next →</span><span class="name">A10: Mishandling of Exceptional Conditions</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

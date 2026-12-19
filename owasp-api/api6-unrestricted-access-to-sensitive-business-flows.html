@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API6:2023 Unrestricted Access to Sensitive Business Flows — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP API Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Unrestricted Access to Sensitive Business Flows</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">API6:2023 · RANK #6</span>
+    <h1>Unrestricted Access to Sensitive Business Flows</h1>
+    <p class="rank-change">When APIs expose business-critical workflows without proper safeguards, automated abuse causes <strong>real financial damage</strong> — scalping, spam, fake referrals, and reservation abuse.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">Easy</span><span class="label">Exploitability</span></div>
+    <div class="stat-box"><span class="value">Widespread</span><span class="label">Prevalence</span></div>
+    <div class="stat-box"><span class="value">Average</span><span class="label">Detectability</span></div>
+    <div class="stat-box"><span class="value">Moderate</span><span class="label">Technical Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>This vulnerability focuses on API endpoints that expose sensitive business flows without adequate restrictions. When creating an API endpoint, developers must consider which business logic it exposes, as some flows are more sensitive — excessive automated access can directly damage the business.</p>
+      <p>Common sensitive business flows at risk:</p>
+      <ul>
+        <li><strong>Purchasing flow:</strong> Attackers buy all stock of high-demand items and resell at inflated prices (scalping)</li>
+        <li><strong>Comment/post flow:</strong> Attackers spam the system with automated posts</li>
+        <li><strong>Reservation flow:</strong> Attackers reserve all available time slots, blocking legitimate users</li>
+        <li><strong>Referral flow:</strong> Attackers automate fake signups to earn referral credits</li>
+      </ul>
+      <p>An endpoint is vulnerable if it exposes a sensitive business flow without appropriately restricting access to it. The risk of excessive access varies by industry and business model.</p>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Gaming Console Scalping</span>
+        <p>A tech company announces a limited-stock gaming console release on Thanksgiving. An attacker writes code to automatically purchase the product and complete transactions, then distributes the script across different IP addresses and locations. The API has no anti-automation protection — the attacker buys the majority of the stock and resells at a much higher price.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Airline Ticket Manipulation</span>
+        <p>An airline offers online tickets with no cancellation fee. A malicious user books 90% of seats on a desired flight. A few days before departure, they cancel all tickets at once — forcing the airline to discount remaining seats. The user then buys a single ticket at a price far below the original.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Fake Referral Credit Farming</span>
+        <p>A ride-sharing app has a referral program where users earn credits for each friend who joins. An attacker scripts the registration process — each fake new user adds credit to the attacker's wallet. The attacker enjoys free rides or sells the accounts with excessive credits for cash.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <p>Mitigation should occur at two layers:</p>
+      <h3 style="color:var(--text);font-size:1rem;margin:1rem 0 0.5rem;">Business Layer</h3>
+      <ul class="checklist">
+        <li>Identify business flows that could harm the business if excessively used</li>
+      </ul>
+      <h3 style="color:var(--text);font-size:1rem;margin:1rem 0 0.5rem;">Engineering Layer</h3>
+      <ul class="checklist">
+        <li>Device fingerprinting — deny service to unexpected client devices (headless browsers), forcing attackers into more sophisticated and costly solutions</li>
+        <li>Human detection — use captcha or advanced biometric solutions (e.g., typing patterns)</li>
+        <li>Non-human pattern analysis — detect automated behavior patterns (e.g., "add to cart" and "complete purchase" in under one second)</li>
+        <li>IP blocking — consider blocking Tor exit nodes and well-known proxies</li>
+        <li>Secure and limit access to machine-consumed APIs (developer and B2B APIs) — these are easy targets lacking human-facing protections</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Mapped CWEs</h2>
+      <div class="cwe-tags">
+        <span>No specific CWE mapping (business logic flaw)</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="api5-broken-function-level-authorization.html"><span class="dir">← Previous</span><span class="name">API5: Broken Function Level Authorization</span></a>
+    <a class="next" href="api7-server-side-request-forgery.html"><span class="dir">Next →</span><span class="name">API7: Server Side Request Forgery</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

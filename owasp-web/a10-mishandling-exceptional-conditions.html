@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A10:2025 Mishandling of Exceptional Conditions — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP Web App Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Mishandling of Exceptional Conditions</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">A10:2025 · RANK #10 · NEW</span>
+    <h1>Mishandling of Exceptional Conditions</h1>
+    <p class="rank-change">Brand-new category for 2025, consolidating 24 CWEs previously lumped into vague "poor code quality" classifications.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">24</span><span class="label">CWEs Mapped</span></div>
+    <div class="stat-box"><span class="value">20.67%</span><span class="label">Max Incidence</span></div>
+    <div class="stat-box"><span class="value">769K+</span><span class="label">Total Occurrences</span></div>
+    <div class="stat-box"><span class="value">3,416</span><span class="label">Total CVEs</span></div>
+    <div class="stat-box"><span class="value">7.11</span><span class="label">Avg Exploitability</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>📖 What It Is</h2>
+      <p>This category covers three failure types: an application doesn't prevent an unusual situation, doesn't detect it as it happens, and/or responds poorly — or not at all — to the situation afterward. "Any time an application is unsure of its next instruction, an exceptional condition has been mishandled."</p>
+      <p>Root causes include weak input validation, handling errors at too high a level instead of where they occur, unexpected environmental issues (memory, privilege, network), and inconsistent or missing exception handling. Consequences can include logic bugs, overflows, race conditions, and fraudulent transactions.</p>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🎯 Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Resource Exhaustion / DoS</span>
+        <p>An app catches file upload exceptions but fails to release resources afterward, eventually locking up all available resources through repeated exceptions.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Sensitive Data Exposure</span>
+        <p>Verbose database error messages leak system details to attackers, who use this reconnaissance to refine a SQL injection attack.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — State Corruption in Transactions</span>
+        <p>An attacker disrupts a multi-step financial transaction (debit → credit → log) via network interruption. If the system doesn't roll back entirely, this could drain the user's account or trigger duplicate payments via a race condition.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🛡️ Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Catch errors at the exact point they occur, not at a generic high level</li>
+        <li>Handle errors meaningfully — user-facing messages, logging, and alerting as appropriate</li>
+        <li>Maintain a global exception handler as a safety net for anything missed</li>
+        <li>Watch for repeated error patterns indicating an attack, with automated blocking capability</li>
+        <li>Fail closed, not open — always roll back fully mid-transaction rather than attempting partial recovery</li>
+        <li>Apply rate limiting, quotas, and throttling everywhere — "nothing in IT should be limitless"</li>
+        <li>Centralize error handling, logging, monitoring, and alerting in one consistent place</li>
+        <li>Standardize exception handling org-wide to make code easier to review and audit</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🏷️ Representative CWEs</h2>
+      <div class="cwe-tags">
+        <span>CWE-209 Error Message Info Exposure</span>
+        <span>CWE-248 Uncaught Exception</span>
+        <span>CWE-273 Improper Privilege Handling</span>
+        <span>CWE-476 NULL Pointer Dereference</span>
+        <span>CWE-636 Not Failing Securely ("Failing Open")</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="a09-security-logging-alerting-failures.html"><span class="dir">← Prev</span><span class="name">A09: Security Logging and Alerting Failures</span></a>
+    <a class="next" href="index.html"><span class="dir">Back to →</span><span class="name">Web Top 10 Overview</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

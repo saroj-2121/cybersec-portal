@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API2:2023 Broken Authentication — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP API Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Broken Authentication</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">API2:2023 · RANK #2</span>
+    <h1>Broken Authentication</h1>
+    <p class="rank-change">Authentication mechanisms are exposed to everyone and are easy targets. Attackers can gain <strong>complete control of other users' accounts</strong>, read their personal data, and perform sensitive actions on their behalf.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">Easy</span><span class="label">Exploitability</span></div>
+    <div class="stat-box"><span class="value">Common</span><span class="label">Prevalence</span></div>
+    <div class="stat-box"><span class="value">Easy</span><span class="label">Detectability</span></div>
+    <div class="stat-box"><span class="value">Severe</span><span class="label">Technical Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>Authentication endpoints and flows are exposed to everyone and need robust protection. Misconceptions regarding authentication boundaries and inherent implementation complexity make these issues prevalent.</p>
+      <p>An API is vulnerable if it:</p>
+      <ul>
+        <li>Permits credential stuffing or brute force attacks without captcha/lockout mechanisms</li>
+        <li>Permits weak passwords or sends auth tokens and passwords in the URL</li>
+        <li>Allows sensitive operations (email change, password change) without re-authentication</li>
+        <li>Doesn't validate the authenticity of tokens or accepts unsigned/weakly signed JWTs (<code>{"alg":"none"}</code>)</li>
+        <li>Doesn't validate JWT expiration dates</li>
+        <li>Uses plain text, non-encrypted, or weakly hashed passwords</li>
+        <li>Uses weak encryption keys</li>
+        <li>Allows microservices to access it without authentication or uses weak/predictable tokens</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — GraphQL Batch Brute Force</span>
+        <p>A login endpoint has rate limiting of 3 requests per minute. An attacker bypasses this by using GraphQL query batching — sending an array of multiple login mutations with different passwords in a single HTTP request. This leverages batching to speed up the brute-force attack while technically staying within the per-request rate limit.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Account Takeover via Email Change</span>
+        <p>An API allows updating the account email via a PUT request with a Bearer token, but does not require the user to confirm their identity by providing their current password. An attacker who steals the auth token can change the victim's email, then initiate a password reset to fully take over the account.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Know all possible authentication flows — mobile, web, deep links, one-click auth, etc.</li>
+        <li>Understand your auth mechanisms — OAuth is not authentication, neither are API keys</li>
+        <li>Don't reinvent the wheel — use standards for authentication, token generation, and password storage</li>
+        <li>Treat credential recovery/forgot password endpoints like login endpoints for brute force, rate limiting, and lockout protections</li>
+        <li>Require re-authentication for sensitive operations (email change, 2FA phone number change)</li>
+        <li>Implement multi-factor authentication where possible</li>
+        <li>Implement anti-brute-force mechanisms stricter than regular rate limiting</li>
+        <li>Implement account lockout/captcha and weak-password checks</li>
+        <li>API keys should only be used for API client authentication, never for user authentication</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Mapped CWEs</h2>
+      <div class="cwe-tags">
+        <span>CWE-204 Observable Response Discrepancy</span>
+        <span>CWE-307 Excessive Authentication Attempts</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="api1-broken-object-level-authorization.html"><span class="dir">← Previous</span><span class="name">API1: Broken Object Level Authorization</span></a>
+    <a class="next" href="api3-broken-object-property-level-authorization.html"><span class="dir">Next →</span><span class="name">API3: Broken Object Property Level Authorization</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

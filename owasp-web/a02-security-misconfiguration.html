@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A02:2025 Security Misconfiguration — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP Web App Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Security Misconfiguration</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">A02:2025 · RANK #2</span>
+    <h1>Security Misconfiguration</h1>
+    <p class="rank-change"><span class="up">Moved up</span> from #5 in the previous edition. <strong>100% of applications tested</strong> showed some form of misconfiguration.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">16</span><span class="label">CWEs Mapped</span></div>
+    <div class="stat-box"><span class="value">27.70%</span><span class="label">Max Incidence</span></div>
+    <div class="stat-box"><span class="value">719K+</span><span class="label">Total Occurrences</span></div>
+    <div class="stat-box"><span class="value">1,375</span><span class="label">Total CVEs</span></div>
+    <div class="stat-box"><span class="value">7.96</span><span class="label">Avg Exploitability</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>📖 What It Is</h2>
+      <p>Security Misconfiguration happens when a system, application, or cloud service is set up incorrectly from a security standpoint — creating avoidable vulnerabilities. It commonly shows up as:</p>
+      <ul>
+        <li>Missing security hardening or misconfigured cloud permissions</li>
+        <li>Unnecessary enabled features — extra ports, services, test accounts</li>
+        <li>Unchanged default account credentials</li>
+        <li>Overly detailed error messages exposing stack traces</li>
+        <li>Outdated security configurations left over after upgrades</li>
+        <li>Insecure default settings in servers, frameworks, or databases</li>
+        <li>Missing or improperly configured security headers</li>
+      </ul>
+      <p>Two especially notable weaknesses: <code>CWE-16 Configuration</code> and <code>CWE-611 XML External Entity Reference (XXE)</code>.</p>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🎯 Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Leftover Sample Apps</span>
+        <p>Unremoved sample applications (including admin consoles) ship with known flaws and default passwords, letting attackers log in and take control.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Directory Listing Exposure</span>
+        <p>An attacker browses exposed directories, downloads compiled code, decompiles it, and discovers access control vulnerabilities inside.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Verbose Error Messages</span>
+        <p>Detailed stack traces reveal sensitive data or vulnerable component versions directly to attackers probing the application.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 4 — Open Cloud Storage</span>
+        <p>A cloud provider's default settings leave storage open to the internet, exposing sensitive data to anyone who finds the bucket.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🛡️ Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Build a repeatable hardening process for consistent, secure deployments, with different credentials per environment</li>
+        <li>Run a minimal platform — remove unused features, frameworks, and documentation</li>
+        <li>Review configurations regularly as part of patch management, including cloud storage permission audits</li>
+        <li>Use segmented architecture (containers, cloud security groups) to isolate components</li>
+        <li>Send proper security headers/directives to clients</li>
+        <li>Automate configuration verification across environments, or review manually at least annually</li>
+        <li>Centralize handling to intercept overly detailed error messages before they reach users</li>
+        <li>Favor identity federation, short-lived credentials, or role-based access over hardcoded secrets</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🏷️ Mapped CWEs</h2>
+      <div class="cwe-tags">
+        <span>CWE-16 Configuration</span>
+        <span>CWE-611 XXE</span>
+        <span>CWE-209 Error Message Info Exposure</span>
+        <span>CWE-1004 Missing HttpOnly Flag</span>
+        <span>CWE-315 Cleartext Storage in Cookie</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="a01-broken-access-control.html"><span class="dir">← Prev</span><span class="name">A01: Broken Access Control</span></a>
+    <a class="next" href="a03-software-supply-chain-failures.html"><span class="dir">Next →</span><span class="name">A03: Software Supply Chain Failures</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A03:2025 Software Supply Chain Failures — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP Web App Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Software Supply Chain Failures</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">A03:2025 · RANK #3</span>
+    <h1>Software Supply Chain Failures</h1>
+    <p class="rank-change">Topped the community survey — <strong>50% of respondents ranked it #1</strong>. Evolved from 2013's "Using Components with Known Vulnerabilities."</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">6</span><span class="label">CWEs Mapped</span></div>
+    <div class="stat-box"><span class="value">5.72%</span><span class="label">Avg Incidence</span></div>
+    <div class="stat-box"><span class="value">215K+</span><span class="label">Total Occurrences</span></div>
+    <div class="stat-box"><span class="value">8.17</span><span class="label">Avg Exploitability</span></div>
+    <div class="stat-box"><span class="value">5.23</span><span class="label">Avg Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>📖 What It Is</h2>
+      <p>This category covers failures in building, distributing, or updating software — often from vulnerable or maliciously altered third-party code, tools, or dependencies. Indicators include:</p>
+      <ul>
+        <li>Poor tracking of component versions, including transitive dependencies</li>
+        <li>Using outdated or unsupported software across OS, servers, DBMS, APIs, and libraries</li>
+        <li>No regular vulnerability scanning or security bulletin subscriptions</li>
+        <li>Absent change management for tooling, repositories, and artifact creation</li>
+        <li>Insufficient hardening, access control, and least-privilege enforcement</li>
+        <li>No separation of duties — one person can push code straight to production</li>
+        <li>Using untrusted-source components in production</li>
+        <li>A CI/CD pipeline with "weaker security than the systems it builds and deploys"</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🎯 Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Vendor Compromise via Malware</span>
+        <p>The 2019 SolarWinds incident compromised roughly 18,000 organizations through a trusted software update.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Conditional Malicious Behavior</span>
+        <p>The 2025 Bybit theft of $1.5 billion stemmed from wallet software that triggered malicious behavior only under specific use conditions.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Self-Propagating Worm</span>
+        <p>The "Shai-Hulud" npm worm (2025) used malicious package versions with post-install scripts to steal data and auto-propagate using harvested npm tokens, reaching over 500 package versions before disruption.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 4 — Component-Level Vulnerabilities</span>
+        <p>Flaws like CVE-2017-5638 (Struts 2 RCE) and CVE-2021-44228 ("Log4Shell") show how a single component bug — accidental or backdoored — can grant attackers the same privileges as the host application.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🛡️ Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Maintain a centralized Software Bill of Materials (SBOM) and track transitive dependencies</li>
+        <li>Continuously inventory components with tools like OWASP Dependency-Track, Dependency-Check, or retire.js</li>
+        <li>Monitor CVE/NVD/OSV feeds and automate vulnerability detection</li>
+        <li>Source components only from trusted, signed, secure channels</li>
+        <li>Use staged rollouts/canary deployments instead of mass simultaneous updates</li>
+        <li>Secure code repositories — no committed secrets, branch protection, regular backups</li>
+        <li>Enforce separation of duties, signed builds, scoped secrets, and tamper-evident logs in CI/CD</li>
+        <li>Ensure artifact integrity via provenance, signing, timestamping, and immutability</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>🏷️ Mapped CWEs</h2>
+      <div class="cwe-tags">
+        <span>CWE-1104 Use of Unmaintained Third-Party Components</span>
+        <span>CWE-937 Known Vulnerable Components</span>
+        <span>CWE-1357 Reliance on Untrusted Component</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="a02-security-misconfiguration.html"><span class="dir">← Prev</span><span class="name">A02: Security Misconfiguration</span></a>
+    <a class="next" href="a04-cryptographic-failures.html"><span class="dir">Next →</span><span class="name">A04: Cryptographic Failures</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

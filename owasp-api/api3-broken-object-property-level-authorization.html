@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API3:2023 Broken Object Property Level Authorization — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP API Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Broken Object Property Level Authorization</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">API3:2023 · RANK #3</span>
+    <h1>Broken Object Property Level Authorization</h1>
+    <p class="rank-change">Merges two 2019 categories — <strong>Excessive Data Exposure</strong> and <strong>Mass Assignment</strong>. APIs expose sensitive properties or allow users to modify properties they shouldn't access.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">Easy</span><span class="label">Exploitability</span></div>
+    <div class="stat-box"><span class="value">Common</span><span class="label">Prevalence</span></div>
+    <div class="stat-box"><span class="value">Easy</span><span class="label">Detectability</span></div>
+    <div class="stat-box"><span class="value">Moderate</span><span class="label">Technical Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>APIs tend to expose endpoints that return all object properties. This is especially common with REST APIs. For GraphQL, crafted requests can specify which properties to return, but inspecting API responses is enough to find sensitive data in returned objects.</p>
+      <p>An API endpoint is vulnerable if it:</p>
+      <ul>
+        <li>Exposes properties of an object that are sensitive and should not be readable by the user (Excessive Data Exposure)</li>
+        <li>Allows a user to change, add, or delete the value of a sensitive object property they should not be able to access (Mass Assignment)</li>
+      </ul>
+      <p>Unauthorized access to private/sensitive object properties may result in data disclosure, data loss, data corruption, and in certain cases, privilege escalation or full account takeover.</p>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Excessive Data Exposure in Report</span>
+        <p>A dating app lets users report others for inappropriate behavior. The report endpoint returns the reported user's <code>fullName</code> and <code>recentLocation</code> in the GraphQL response — sensitive properties that the reporting user should never see.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Mass Assignment Price Override</span>
+        <p>An online marketplace lets hosts approve bookings. A malicious host replays the approval request and injects <code>"total_stay_price": "$1,000,000"</code> into the payload. The API has no validation preventing access to the internal <code>total_stay_price</code> property — the guest gets overcharged.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Unblocking Censored Content</span>
+        <p>A short-video social network enforces content filtering. A frustrated user replays the video update request and adds <code>"blocked": false</code> to the payload. The API has no validation preventing access to the internal <code>blocked</code> property — the user unlocks their own censored content.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Always verify the user should have access to the specific object properties you expose</li>
+        <li>Avoid generic methods like <code>to_json()</code> and <code>to_string()</code> — cherry-pick specific properties to return</li>
+        <li>Avoid functions that automatically bind client input into code variables or object properties (Mass Assignment)</li>
+        <li>Allow changes only to object properties that should be updatable by the client</li>
+        <li>Implement schema-based response validation as an extra security layer</li>
+        <li>Keep returned data structures to the bare minimum required by the endpoint's business function</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Mapped CWEs</h2>
+      <div class="cwe-tags">
+        <span>CWE-213 Exposure of Sensitive Info Due to Incompatible Policies</span>
+        <span>CWE-915 Improperly Controlled Modification of Dynamic Object Attributes</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="api2-broken-authentication.html"><span class="dir">← Previous</span><span class="name">API2: Broken Authentication</span></a>
+    <a class="next" href="api4-unrestricted-resource-consumption.html"><span class="dir">Next →</span><span class="name">API4: Unrestricted Resource Consumption</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

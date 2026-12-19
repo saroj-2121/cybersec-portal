@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OWASP Web App Top 10 — VulnPedia</title>
+  <meta name="description" content="OWASP Top 10:2025 — the most critical security risks to web applications, explained end-to-end." />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+  </nav>
+
+  <section class="page-hero">
+    <span class="year-tag">OWASP TOP 10 : 2025</span>
+    <h1><span class="emoji">🌐</span>OWASP Web Application Top 10 Vulnerabilities</h1>
+    <p>
+      The most critical security risks to web applications, ranked by real-world
+      incidence, exploitability, and impact data. Click any card for the full
+      breakdown — description, attack scenarios, and prevention guidance.
+    </p>
+  </section>
+
+  <section class="vuln-grid">
+    <a class="vuln-card" href="a01-broken-access-control.html">
+      <span class="rank-pill">#1</span>
+      <span class="vuln-code">A01:2025</span>
+      <h3>Broken Access Control</h3>
+      <p>Users can access data or perform actions beyond their intended permissions — found in 100% of tested apps.</p>
+    </a>
+
+    <a class="vuln-card" href="a02-security-misconfiguration.html">
+      <span class="rank-pill">#2</span>
+      <span class="vuln-code">A02:2025</span>
+      <h3>Security Misconfiguration</h3>
+      <p>Insecure default settings, exposed services, or unhardened environments leave systems wide open.</p>
+    </a>
+
+    <a class="vuln-card" href="a03-software-supply-chain-failures.html">
+      <span class="rank-pill">#3</span>
+      <span class="vuln-code">A03:2025</span>
+      <h3>Software Supply Chain Failures</h3>
+      <p>Vulnerable or tampered third-party components, dependencies, and build pipelines compromise the final product.</p>
+    </a>
+
+    <a class="vuln-card" href="a04-cryptographic-failures.html">
+      <span class="rank-pill">#4</span>
+      <span class="vuln-code">A04:2025</span>
+      <h3>Cryptographic Failures</h3>
+      <p>Weak, missing, or misused cryptography exposes sensitive data in transit and at rest.</p>
+    </a>
+
+    <a class="vuln-card" href="a05-injection.html">
+      <span class="rank-pill">#5</span>
+      <span class="vuln-code">A05:2025</span>
+      <h3>Injection</h3>
+      <p>Untrusted input gets executed as code by an interpreter — from SQL to OS commands to cross-site scripting.</p>
+    </a>
+
+    <a class="vuln-card" href="a06-insecure-design.html">
+      <span class="rank-pill">#6</span>
+      <span class="vuln-code">A06:2025</span>
+      <h3>Insecure Design</h3>
+      <p>Missing security controls baked into the architecture itself — no amount of clean code can fix a flawed design.</p>
+    </a>
+
+    <a class="vuln-card" href="a07-authentication-failures.html">
+      <span class="rank-pill">#7</span>
+      <span class="vuln-code">A07:2025</span>
+      <h3>Authentication Failures</h3>
+      <p>Weak credential handling and session management let attackers impersonate legitimate users.</p>
+    </a>
+
+    <a class="vuln-card" href="a08-software-data-integrity-failures.html">
+      <span class="rank-pill">#8</span>
+      <span class="vuln-code">A08:2025</span>
+      <h3>Software or Data Integrity Failures</h3>
+      <p>Code and data get trusted without ever verifying their origin or integrity.</p>
+    </a>
+
+    <a class="vuln-card" href="a09-security-logging-alerting-failures.html">
+      <span class="rank-pill">#9</span>
+      <span class="vuln-code">A09:2025</span>
+      <h3>Security Logging and Alerting Failures</h3>
+      <p>Attacks go undetected for months or years due to missing logs, alerts, and response playbooks.</p>
+    </a>
+
+    <a class="vuln-card" href="a10-mishandling-exceptional-conditions.html">
+      <span class="rank-pill">#10</span>
+      <span class="vuln-code">A10:2025</span>
+      <h3>Mishandling of Exceptional Conditions</h3>
+      <p>Poor error handling leaks sensitive data, corrupts application state, or opens denial-of-service paths.</p>
+    </a>
+  </section>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
