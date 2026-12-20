@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTO-05 Secure Boot — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">Automotive Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Secure Boot</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">AUTO-05 · RISK #5</span>
+    <h1>Secure Boot & Chain of Trust</h1>
+    <p class="rank-change">Without a hardware-rooted trust chain, attackers can flash malicious firmware that <strong>persists across reboots and survives factory resets</strong>. OWASP recommends post-quantum signature readiness for new ECU designs.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">HSM</span><span class="label">Trust Root</span></div>
+    <div class="stat-box"><span class="value">Boot Chain</span><span class="label">Verification</span></div>
+    <div class="stat-box"><span class="value">PQC Ready</span><span class="label">Future-Proofing</span></div>
+    <div class="stat-box"><span class="value">Critical</span><span class="label">Safety Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>Secure boot ensures that every piece of software running on an ECU — from the bootloader to the application — is cryptographically verified against a hardware-protected trust root before execution. OWASP cites NIST SP 800-193 sections 4.3–4.4 for verification and recovery guidance.</p>
+      <ul>
+        <li>The trust root (typically stored in a Hardware Security Module or one-time-programmable fuses) must be immutable and protected from software modification</li>
+        <li>Each stage of the boot chain verifies the next — bootloader verifies OS, OS verifies application</li>
+        <li>Recovery firmware must be included for cases where the primary image is corrupted or fails verification</li>
+        <li>Secure boot does not prevent runtime exploitation of trusted but vulnerable software — it only ensures the loaded code is authentic</li>
+        <li>For new ECUs, OWASP recommends post-quantum signature algorithms (ML-DSA, SLH-DSA, or stateful LMS/XMSS)</li>
+        <li>For fielded ECUs with immutable P-256 boot keys, hardware replacement planning is necessary</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Persistent Firmware Implant</span>
+        <p>An attacker with physical access to an ECU's debug port (JTAG/SWD) flashes a modified firmware image. Without secure boot, the ECU loads the malicious firmware on every startup — the implant persists across reboots and factory resets, silently exfiltrating data or manipulating vehicle behavior.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Bootloader Downgrade Attack</span>
+        <p>An attacker exploits a vulnerability to flash an older, vulnerable bootloader version. Without anti-rollback protection in the secure boot chain, the ECU accepts the downgraded bootloader — which contains known exploits the attacker can leverage for persistent code execution.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Supply Chain Boot Key Compromise</span>
+        <p>A compromised supplier leaks the private signing key used for ECU firmware. Without hardware-backed key protection and key rotation capability, every ECU using that key accepts attacker-signed firmware as legitimate — affecting potentially millions of vehicles.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Implement secure boot with an immutable hardware-protected trust root (HSM, OTP fuses, TPM)</li>
+        <li>Verify every stage of the boot chain cryptographically — bootloader, OS, application, and configuration</li>
+        <li>Include authenticated recovery firmware that cannot be bypassed or rolled back</li>
+        <li>Implement anti-rollback counters to prevent downgrade attacks on bootloaders and firmware</li>
+        <li>Choose post-quantum signature algorithms (ML-DSA, SLH-DSA, LMS/XMSS) for new ECU designs</li>
+        <li>Plan hardware replacement paths for fielded ECUs with immutable classical-only (P-256) boot keys</li>
+        <li>Protect signing keys with HSMs and implement key rotation and revocation procedures</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Standards &amp; References</h2>
+      <div class="cwe-tags">
+        <span>NIST SP 800-193 Platform Firmware Resiliency</span>
+        <span>OWASP Post-Quantum Crypto Cheat Sheet</span>
+        <span>AUTOSAR Secure Boot Specification</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="auto04-input-validation.html"><span class="dir">← Previous</span><span class="name">AUTO-04: Input Validation</span></a>
+    <a class="next" href="auto06-ota-update-verification.html"><span class="dir">Next →</span><span class="name">AUTO-06: OTA Update Verification</span></a>
+  </nav>
+
+  <footer>Built by Saroj Dalwani &middot; VulnPedia &copy; 2026</footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

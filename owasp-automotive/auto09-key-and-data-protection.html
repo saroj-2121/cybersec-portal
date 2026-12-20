@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTO-09 Key & Data Protection — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">Automotive Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Key & Data Protection</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">AUTO-09 · RISK #9</span>
+    <h1>Cryptographic Key & Data Protection</h1>
+    <p class="rank-change">Fleet-wide shared secrets mean <strong>one compromised vehicle exposes every vehicle</strong>. OWASP recommends per-vehicle hardware-backed keys with renewal/revocation, and minimizing retained personal and location data.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">HSM</span><span class="label">Key Storage</span></div>
+    <div class="stat-box"><span class="value">Per-Vehicle</span><span class="label">Key Scope</span></div>
+    <div class="stat-box"><span class="value">PII</span><span class="label">Data at Risk</span></div>
+    <div class="stat-box"><span class="value">High</span><span class="label">Fleet Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>Vehicles store cryptographic keys for secure boot, SecOC message authentication, TLS communication, immobilizer pairing, and keyless entry. They also store personal data — location history, contacts synced from phones, driver profiles, and usage patterns.</p>
+      <ul>
+        <li><strong>Fleet-wide shared secrets:</strong> If all vehicles use the same encryption key (e.g., for SecOC or immobilizer), extracting it from one vehicle compromises the entire fleet</li>
+        <li><strong>Software-only key storage:</strong> Keys stored in flash memory without hardware protection can be extracted via JTAG, firmware dumps, or cold boot attacks</li>
+        <li><strong>No renewal/revocation:</strong> If a key is compromised and cannot be rotated, the vulnerability is permanent for the vehicle's lifetime</li>
+        <li>Software authorized to decrypt data can still expose it — encryption at rest protects against offline attacks, not runtime compromise</li>
+        <li>Location and personal data retention should be minimized — vehicles should not store months of GPS history by default</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Fleet-Wide Key Extraction</span>
+        <p>A researcher extracts the SecOC symmetric key from one vehicle's ECU via a JTAG debug port. Because the same key is shared across the entire fleet, the researcher can now forge authenticated CAN messages on any vehicle of that model — a fleet-wide compromise from a single vehicle.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Keyless Entry Cloning</span>
+        <p>An attacker extracts the immobilizer's secret key from an ECU's unprotected flash memory. They clone the key fob's rolling code generator — enabling theft of the specific vehicle. With per-vehicle HSM-backed keys, the extracted key would only affect one vehicle.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Personal Data Harvesting from Used Vehicle</span>
+        <p>A vehicle is resold without a proper data wipe. The new owner (or an attacker) extracts months of GPS location history, synced phone contacts, home/work addresses, and voice command recordings from the infotainment system's storage — all stored unencrypted.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Use unique per-vehicle cryptographic keys — never share secrets across a fleet</li>
+        <li>Store keys in Hardware Security Modules (HSMs) or Secure Hardware Extensions (SHE) — not in unprotected flash memory</li>
+        <li>Implement key renewal and revocation procedures — compromised keys must be replaceable over the vehicle's lifetime</li>
+        <li>Encrypt sensitive stored data with keys protected separately from the data — different storage partitions or hardware-backed encryption</li>
+        <li>Minimize personal and location data retention — implement automatic purging and factory reset procedures for ownership changes</li>
+        <li>Implement secure data erasure on ownership transfer — ensure previous owner's data cannot be recovered</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Standards &amp; References</h2>
+      <div class="cwe-tags">
+        <span>OWASP Cryptographic Storage Cheat Sheet</span>
+        <span>AUTOSAR SHE/HSM Specification</span>
+        <span>GDPR Art. 17 Right to Erasure</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="auto08-diagnostic-interface-hardening.html"><span class="dir">← Previous</span><span class="name">AUTO-08: Diagnostic Interface Hardening</span></a>
+    <a class="next" href="auto10-security-testing-and-lifecycle.html"><span class="dir">Next →</span><span class="name">AUTO-10: Security Testing & Lifecycle</span></a>
+  </nav>
+
+  <footer>Built by Saroj Dalwani &middot; VulnPedia &copy; 2026</footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTO-08 Diagnostic Interface Hardening — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">Automotive Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Diagnostic Interface Hardening</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">AUTO-08 · RISK #8</span>
+    <h1>Diagnostic & Debug Interface Hardening</h1>
+    <p class="rank-change">Production vehicles shipping with active JTAG/SWD debug ports or unauthenticated OBD-II diagnostic access give attackers <strong>direct ECU access</strong>. The key OWASP principle: physical access is not authorization.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">OBD-II</span><span class="label">Interface</span></div>
+    <div class="stat-box"><span class="value">JTAG/SWD</span><span class="label">Debug Port</span></div>
+    <div class="stat-box"><span class="value">UDS</span><span class="label">Protocol</span></div>
+    <div class="stat-box"><span class="value">High</span><span class="label">Safety Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>Vehicles include diagnostic interfaces for manufacturing, testing, and repair — OBD-II ports, JTAG/SWD debug headers, and Unified Diagnostic Services (UDS) over CAN. OWASP calls for disabling unnecessary debug access in production while preserving authorized repair access.</p>
+      <ul>
+        <li><strong>OBD-II port:</strong> Mandated by regulations for emissions testing — provides direct CAN bus access, often without authentication</li>
+        <li><strong>JTAG/SWD:</strong> Hardware debug interfaces on ECU circuit boards — allow full memory read/write, firmware extraction, and code execution</li>
+        <li><strong>UDS diagnostic services:</strong> Extended diagnostic sessions can unlock powerful functions like ECU reprogramming, security seed/key bypass, and memory read/write</li>
+        <li>Physical access is not authorization — just because someone can reach the OBD-II port doesn't mean they should have unrestricted diagnostic access</li>
+        <li>Disabling diagnostics must not prevent authorized repair — right-to-repair legislation requires preserving independent mechanic access</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Valet Parking ECU Attack</span>
+        <p>An attacker working as a valet connects a device to the OBD-II port during the parking period. The diagnostic interface requires no authentication — the attacker extracts encryption keys, disables the immobilizer, and clones the vehicle's keyless entry credentials for later theft.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — JTAG Firmware Extraction</span>
+        <p>An attacker with brief physical access to an ECU (e.g., during a test drive of a pre-production vehicle) connects to an active JTAG header and dumps the entire firmware. They reverse-engineer the firmware offline to discover vulnerabilities exploitable remotely across the entire vehicle fleet.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — UDS Security Access Bypass</span>
+        <p>An ECU's UDS security access uses a weak seed/key algorithm. An attacker reverse-engineers the algorithm from a leaked firmware image, then generates valid security access keys — unlocking ECU reprogramming, memory write, and diagnostic override functions on any vehicle of that model.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Disable JTAG/SWD debug interfaces on production ECUs — use eFuse or hardware lock bits</li>
+        <li>Implement authentication for all UDS diagnostic sessions beyond basic OBD-II emissions functions</li>
+        <li>Use strong, per-vehicle security access algorithms — not fleet-wide shared seed/key pairs</li>
+        <li>Rate-limit and monitor diagnostic session requests — detect brute-force attempts on security access</li>
+        <li>Preserve authorized repair access through authenticated diagnostic sessions with time-limited tokens</li>
+        <li>Log all diagnostic sessions — record the tool identity, session type, operations performed, and duration</li>
+        <li>Consider physical OBD-II port protection — a locked cover or location that's not trivially accessible</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Standards &amp; References</h2>
+      <div class="cwe-tags">
+        <span>NHTSA Best Practices §7-8.4</span>
+        <span>ISO 14229 UDS Protocol</span>
+        <span>ISO 15031 OBD-II Diagnostics</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="auto07-command-authorization.html"><span class="dir">← Previous</span><span class="name">AUTO-07: Command Authorization</span></a>
+    <a class="next" href="auto09-key-and-data-protection.html"><span class="dir">Next →</span><span class="name">AUTO-09: Key & Data Protection</span></a>
+  </nav>
+
+  <footer>Built by Saroj Dalwani &middot; VulnPedia &copy; 2026</footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

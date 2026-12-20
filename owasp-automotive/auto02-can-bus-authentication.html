@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTO-02 CAN Bus Authentication — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">Automotive Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">CAN Bus Authentication</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">AUTO-02 · RISK #2</span>
+    <h1>CAN Bus Message Authentication</h1>
+    <p class="rank-change">Standard CAN protocol has <strong>zero sender authentication</strong> — any node on the bus can inject, spoof, or replay messages. AUTOSAR SecOC adds MAC-based authentication with freshness values, but it does not encrypt traffic or prevent bus flooding.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">No Auth</span><span class="label">CAN Default</span></div>
+    <div class="stat-box"><span class="value">SecOC</span><span class="label">Mitigation</span></div>
+    <div class="stat-box"><span class="value">Replay</span><span class="label">Attack Type</span></div>
+    <div class="stat-box"><span class="value">Critical</span><span class="label">Safety Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>The Controller Area Network (CAN) bus — the backbone of in-vehicle communication — was designed in the 1980s for reliability, not security. It has no built-in sender authentication, encryption, or access control. Any ECU connected to a CAN segment can send any message ID, and all other ECUs will accept it.</p>
+      <p>OWASP recommends AUTOSAR Secure Onboard Communication (SecOC) with freshness checks to block replay attacks. Key limitations to understand:</p>
+      <ul>
+        <li>SecOC authenticates configured message data using truncated MACs — it does not encrypt the payload</li>
+        <li>SecOC does not prevent bus flooding (DoS attacks) — an attacker can still saturate the bus with high-priority frames</li>
+        <li>A compromised sender ECU can still produce valid authenticated messages — SecOC authenticates the node, not the intent</li>
+        <li>Freshness values (counters or timestamps) must be synchronized across ECUs and protected against rollback</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — CAN Frame Injection</span>
+        <p>An attacker with physical access to the OBD-II port or a compromised ECU sends crafted CAN frames with the message ID for braking commands. Without authentication, the brake ECU accepts and executes the spoofed frames — the attacker can apply or release brakes at will.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Replay Attack on Door Unlock</span>
+        <p>An attacker captures legitimate CAN frames for the door unlock command using a CAN sniffer. Without freshness values, the attacker replays the captured frames later to unlock the vehicle — the body control module cannot distinguish the replay from a legitimate command.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Bus Flooding DoS</span>
+        <p>An attacker floods the CAN bus with high-priority frames (ID 0x000), starving legitimate ECU communication. Safety-critical messages from the ABS, ESC, or airbag ECUs are delayed or dropped — even SecOC cannot prevent this because authentication doesn't address bus arbitration priority.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Implement AUTOSAR SecOC with truncated MACs and freshness values on all safety-critical CAN messages</li>
+        <li>Use monotonic freshness counters or synchronized timestamps to prevent replay attacks</li>
+        <li>Deploy an Intrusion Detection System (IDS) on the CAN bus to detect anomalous message patterns, frequencies, and timing</li>
+        <li>Implement bus guardian mechanisms to limit which ECUs can send which message IDs</li>
+        <li>Consider CAN-FD or Automotive Ethernet for new designs — larger payloads allow full-size MACs and optional encryption</li>
+        <li>Protect the OBD-II port physically and logically — it provides direct CAN bus access</li>
+        <li>Combine message authentication with network segmentation (AUTO-01) for defense in depth</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Standards &amp; References</h2>
+      <div class="cwe-tags">
+        <span>AUTOSAR R25-11 SecOC Specification</span>
+        <span>ISO 11898 CAN Protocol</span>
+        <span>SAE J3061 Cybersecurity Guidebook</span>
+        <span>OWASP Automotive Security Cheat Sheet</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="auto01-trust-zone-separation.html"><span class="dir">← Previous</span><span class="name">AUTO-01: Trust Zone Separation</span></a>
+    <a class="next" href="auto03-vehicle-to-cloud-security.html"><span class="dir">Next →</span><span class="name">AUTO-03: Vehicle-to-Cloud Security</span></a>
+  </nav>
+
+  <footer>Built by Saroj Dalwani &middot; VulnPedia &copy; 2026</footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

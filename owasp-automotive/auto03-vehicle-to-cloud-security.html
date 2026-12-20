@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTO-03 Vehicle-to-Cloud Security — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">Automotive Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Vehicle-to-Cloud Security</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">AUTO-03 · RISK #3</span>
+    <h1>Vehicle-to-Cloud Communication Security</h1>
+    <p class="rank-change">Connected vehicles communicate with OEM backends, mobile apps, and third-party services over cellular/Wi-Fi. <strong>An encrypted connection alone does not authorize commands</strong> — vehicles must be individually authenticated.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">TLS</span><span class="label">Transport Layer</span></div>
+    <div class="stat-box"><span class="value">mTLS</span><span class="label">Best Practice</span></div>
+    <div class="stat-box"><span class="value">MITM</span><span class="label">Attack Type</span></div>
+    <div class="stat-box"><span class="value">High</span><span class="label">Safety Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>Modern connected vehicles maintain persistent connections to OEM cloud backends for telematics, remote commands (lock/unlock, start, climate), OTA updates, and companion mobile apps. OWASP calls for TLS with certificate validation for all vehicle-to-backend and app connections, with individual vehicle authentication.</p>
+      <ul>
+        <li>An encrypted connection (TLS) alone does not authorize commands — authentication and authorization are separate concerns</li>
+        <li>Vehicles must be authenticated individually, not with shared fleet credentials</li>
+        <li>Certificate pinning and proper validation prevent man-in-the-middle attacks</li>
+        <li>Mobile companion apps create an additional attack surface — the app-to-backend and app-to-vehicle channels both need protection</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — MITM on Telematics Connection</span>
+        <p>An attacker sets up a rogue cellular base station near a parking lot. Vehicles connecting through it have their TLS traffic intercepted because the telematics control unit (TCU) doesn't properly validate server certificates. The attacker captures authentication tokens and replays remote commands.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Companion App API Abuse</span>
+        <p>A vehicle manufacturer's mobile app communicates with the backend API using bearer tokens. An attacker reverse-engineers the app, extracts the API endpoints, and discovers the backend doesn't bind commands to specific vehicle VINs — allowing remote unlock and start commands to be sent to any vehicle in the fleet.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Expired Certificate Exploitation</span>
+        <p>A backend server's TLS certificate expires and the vehicle's TCU falls back to accepting any certificate (or disabling validation). An attacker exploits this window to inject malicious OTA update notifications or capture diagnostic data in transit.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Enforce TLS 1.2+ with proper certificate validation on all vehicle-to-backend connections — no fallback to plaintext</li>
+        <li>Implement mutual TLS (mTLS) — both vehicle and server authenticate each other using X.509 certificates</li>
+        <li>Authenticate vehicles individually with unique per-vehicle credentials — never use fleet-wide shared secrets</li>
+        <li>Implement certificate pinning in TCUs and companion apps to prevent MITM attacks</li>
+        <li>Separate transport encryption (TLS) from command authorization — a valid TLS session does not imply command authority</li>
+        <li>Secure the companion app channel — implement certificate transparency, API rate limiting, and token binding to specific VINs</li>
+        <li>Plan for certificate rotation and revocation — ensure vehicles can receive updated certificates without bricking</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Standards &amp; References</h2>
+      <div class="cwe-tags">
+        <span>OWASP TLS Cheat Sheet</span>
+        <span>NHTSA Best Practices §5-6</span>
+        <span>ISO 21434 §9 Cybersecurity Monitoring</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="auto02-can-bus-authentication.html"><span class="dir">← Previous</span><span class="name">AUTO-02: CAN Bus Authentication</span></a>
+    <a class="next" href="auto04-input-validation.html"><span class="dir">Next →</span><span class="name">AUTO-04: Input Validation</span></a>
+  </nav>
+
+  <footer>Built by Saroj Dalwani &middot; VulnPedia &copy; 2026</footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTO-10 Security Testing & Lifecycle — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">Automotive Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Security Testing & Lifecycle</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">AUTO-10 · RISK #10</span>
+    <h1>Security Testing & Vulnerability Lifecycle</h1>
+    <p class="rank-change">Vehicles stay on the road for 15–20 years. Without <strong>adversarial testing, component version tracking, supplier patch agreements, and incident response logging</strong>, known vulnerabilities remain exploitable for the vehicle's entire lifetime.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">15-20yr</span><span class="label">Vehicle Lifespan</span></div>
+    <div class="stat-box"><span class="value">Fuzz/Pen</span><span class="label">Test Methods</span></div>
+    <div class="stat-box"><span class="value">SBOM</span><span class="label">Tracking</span></div>
+    <div class="stat-box"><span class="value">High</span><span class="label">Long-term Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>OWASP's cheat sheet, following NHTSA's lifecycle practices (section 4.2), emphasizes that security doesn't end at vehicle launch. Component versions must be tracked against deployed vehicles, testing must cover adversarial scenarios, and unpatchable components need mitigation plans.</p>
+      <ul>
+        <li><strong>Version tracking:</strong> Component versions tied to deployed vehicles so vulnerabilities lead to targeted fixes — not fleet-wide guesswork</li>
+        <li><strong>Supplier agreements:</strong> Patch ownership and support duration must be agreed upon with suppliers before SOP (Start of Production)</li>
+        <li><strong>Adversarial testing:</strong> Cover rejected commands, malformed inputs, replay handling, and interrupted updates on isolated benches or simulators</li>
+        <li><strong>Logging:</strong> Authentication failures, privileged operations, and update results must be logged without exposing secrets</li>
+        <li><strong>Unpatchable components:</strong> For ECUs that cannot receive updates, restrict reachable interfaces and plan hardware replacement</li>
+        <li>Gateway filtering reduces exposure but does not repair vulnerable firmware — it's a mitigation, not a fix</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Unpatched Supplier Component</span>
+        <p>A Tier-2 supplier's Bluetooth stack has a known RCE vulnerability (CVE published 2 years ago). The OEM has no supplier patch agreement or component tracking — they don't know which vehicles use the vulnerable stack version. The vulnerability remains exploitable across affected models indefinitely.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Untested Edge Case Exploitation</span>
+        <p>A vehicle's gateway ECU was never fuzz-tested with malformed CAN frames. An attacker discovers that a specific sequence of oversized frames causes the gateway to crash and restart — during the 3-second reboot window, unfiltered messages pass between the infotainment and powertrain buses.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — No Incident Response for Legacy Fleet</span>
+        <p>A vulnerability is discovered in a 10-year-old model's telematics unit. The vehicle has no OTA update capability, the supplier is no longer in business, and no incident response plan exists. Thousands of vehicles remain permanently vulnerable with no remediation path.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Maintain a software bill of materials (SBOM) mapping component versions to deployed vehicle VINs</li>
+        <li>Agree on patch ownership and support duration with every supplier before Start of Production</li>
+        <li>Conduct adversarial security testing — fuzz testing, penetration testing, and attack simulations on isolated benches</li>
+        <li>Test both security enforcement and safe failure behavior — verify the vehicle degrades safely when attacks are detected</li>
+        <li>Log authentication failures, privileged operations, and update results — assign responsibility for event review and incident response</li>
+        <li>For unpatchable components, restrict reachable interfaces via gateway filtering and plan hardware replacement timelines</li>
+        <li>Establish a vehicle PSIRT (Product Security Incident Response Team) for vulnerability disclosure and coordination</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Standards &amp; References</h2>
+      <div class="cwe-tags">
+        <span>NHTSA Best Practices §4.2 Lifecycle</span>
+        <span>ISO 21434 §13 Vulnerability Management</span>
+        <span>UNECE WP.29 R156 Software Updates</span>
+        <span>OWASP Software Supply Chain Cheat Sheet</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="auto09-key-and-data-protection.html"><span class="dir">← Previous</span><span class="name">AUTO-09: Key & Data Protection</span></a>
+    <a class="next" href="index.html"><span class="dir">Back to →</span><span class="name">Automotive Top 10 Overview</span></a>
+  </nav>
+
+  <footer>Built by Saroj Dalwani &middot; VulnPedia &copy; 2026</footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

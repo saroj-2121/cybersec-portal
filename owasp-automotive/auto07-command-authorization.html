@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTO-07 Command Authorization — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">Automotive Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Command Authorization</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">AUTO-07 · RISK #7</span>
+    <h1>Vehicle Command Authorization</h1>
+    <p class="rank-change">Authorization must be enforced <strong>per-vehicle and per-action</strong> in both backend services and vehicle command handlers. Owner, fleet, and service privileges must be separated — and previous users' access must be revoked on ownership change.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">Per-Vehicle</span><span class="label">Scope</span></div>
+    <div class="stat-box"><span class="value">Per-Action</span><span class="label">Granularity</span></div>
+    <div class="stat-box"><span class="value">Revocation</span><span class="label">Key Control</span></div>
+    <div class="stat-box"><span class="value">High</span><span class="label">Safety Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>Connected vehicles accept remote commands — lock/unlock, engine start, climate control, location tracking, software updates. OWASP requires authorization to be enforced for the specific vehicle and action in backend services and vehicle command handlers.</p>
+      <ul>
+        <li><strong>Owner privileges:</strong> Full control — remote start, lock/unlock, location tracking, sharing access</li>
+        <li><strong>Fleet/rental privileges:</strong> Limited operational control, no ownership transfer</li>
+        <li><strong>Service privileges:</strong> Diagnostic access, firmware updates — time-limited and scoped to specific operations</li>
+        <li>Previous users' access must be revoked when ownership or rental access ends — a sold vehicle's previous owner should not retain remote access</li>
+        <li>Authentication alone is insufficient — a valid user session doesn't mean the user is authorized for a specific vehicle or command</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Previous Owner Retains Access</span>
+        <p>A vehicle is sold but the previous owner's mobile app credentials are not revoked in the backend. The previous owner retains the ability to remotely unlock, start, and track the vehicle's location — a stalking and theft risk for the new owner.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Rental Fleet Privilege Escalation</span>
+        <p>A car rental customer's app session is scoped to their rented vehicle. An attacker discovers the backend API doesn't enforce per-vehicle authorization — by changing the VIN parameter in API calls, they can send remote commands to any vehicle in the rental fleet.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Service Technician Privilege Abuse</span>
+        <p>A service technician's diagnostic credentials are not time-limited or scoped. After a routine service visit, the technician retains full diagnostic access to the vehicle — including the ability to disable immobilizers, read encryption keys, or modify ECU configurations.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Enforce per-vehicle, per-action authorization in both backend APIs and vehicle-side command handlers</li>
+        <li>Separate owner, fleet, and service privilege levels — each with distinct permission sets</li>
+        <li>Implement mandatory access revocation on ownership changes, rental returns, and service completion</li>
+        <li>Time-limit service technician credentials — auto-expire after the service window closes</li>
+        <li>Log all remote command executions with the requesting identity, vehicle VIN, action, and timestamp</li>
+        <li>Implement the principle of least privilege — each role gets only the minimum commands needed</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Standards &amp; References</h2>
+      <div class="cwe-tags">
+        <span>OWASP Authorization Cheat Sheet</span>
+        <span>NHTSA Best Practices §7-8.4</span>
+        <span>ISO 21434 §8 Risk Assessment</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="auto06-ota-update-verification.html"><span class="dir">← Previous</span><span class="name">AUTO-06: OTA Update Verification</span></a>
+    <a class="next" href="auto08-diagnostic-interface-hardening.html"><span class="dir">Next →</span><span class="name">AUTO-08: Diagnostic Interface Hardening</span></a>
+  </nav>
+
+  <footer>Built by Saroj Dalwani &middot; VulnPedia &copy; 2026</footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

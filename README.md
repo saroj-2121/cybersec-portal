@@ -34,7 +34,7 @@
 | 🌐 **Web App Top 10** | OWASP Top 10:2025 — 10 vulnerabilities with full drilldowns |
 | 🔌 **API Security Top 10** | OWASP API Security:2023 — 10 API-specific risks end-to-end |
 | 🤖 **LLM Top 10** | OWASP LLM Top 10:2025 — 10 LLM-specific risks with full drilldowns |
-| 🚗 **Automotive Top 10** | _Coming soon_ — ECU attacks, CAN bus exploits & more |
+| 🚗 **Automotive Top 10** | OWASP Automotive Security (Curated) — 10 vehicle security risks with full drilldowns |
 | 🌙 **Dark / Light Mode** | Toggle with localStorage persistence |
 | 📱 **Responsive** | Works on desktop, tablet, and mobile |
 | ⚡ **Zero Dependencies** | Pure HTML, CSS, and vanilla JS — no frameworks, no build step |
@@ -74,18 +74,30 @@ cybersec-portal/
 │   ├── api8-security-misconfiguration.html
 │   ├── api9-improper-inventory-management.html
 │   └── api10-unsafe-consumption-of-apis.html
-└── owasp-llm/
-    ├── index.html          # LLM Top 10 overview grid (10 cards)
-    ├── llm01-prompt-injection.html
-    ├── llm02-sensitive-information-disclosure.html
-    ├── llm03-supply-chain.html
-    ├── llm04-data-and-model-poisoning.html
-    ├── llm05-improper-output-handling.html
-    ├── llm06-excessive-agency.html
-    ├── llm07-system-prompt-leakage.html
-    ├── llm08-vector-and-embedding-weaknesses.html
-    ├── llm09-misinformation.html
-    └── llm10-unbounded-consumption.html
+├── owasp-llm/
+│   ├── index.html          # LLM Top 10 overview grid (10 cards)
+│   ├── llm01-prompt-injection.html
+│   ├── llm02-sensitive-information-disclosure.html
+│   ├── llm03-supply-chain.html
+│   ├── llm04-data-and-model-poisoning.html
+│   ├── llm05-improper-output-handling.html
+│   ├── llm06-excessive-agency.html
+│   ├── llm07-system-prompt-leakage.html
+│   ├── llm08-vector-and-embedding-weaknesses.html
+│   ├── llm09-misinformation.html
+│   └── llm10-unbounded-consumption.html
+└── owasp-automotive/
+    ├── index.html          # Automotive Top 10 overview grid (10 cards)
+    ├── auto01-trust-zone-separation.html
+    ├── auto02-can-bus-authentication.html
+    ├── auto03-vehicle-to-cloud-security.html
+    ├── auto04-input-validation.html
+    ├── auto05-secure-boot.html
+    ├── auto06-ota-update-verification.html
+    ├── auto07-command-authorization.html
+    ├── auto08-diagnostic-interface-hardening.html
+    ├── auto09-key-and-data-protection.html
+    └── auto10-security-testing-and-lifecycle.html
 ```
 
 ---
@@ -135,6 +147,7 @@ All vulnerability data is sourced from official OWASP publications:
 | Web App Top 10 | [OWASP Top 10](https://top10.owasp.org/2025/) | 2025 |
 | API Security Top 10 | [OWASP API Security](https://api-security.owasp.org/editions/2023/en/0x00-header/) | 2023 |
 | LLM Top 10 | [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) | 2025 |
+| Automotive Top 10 | [OWASP Automotive Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Automotive_Security_Cheat_Sheet.html) | Curated |
 
 ---
 
@@ -145,7 +158,7 @@ All vulnerability data is sourced from official OWASP publications:
 - [x] OWASP API Security Top 10 (2023) — 10 drilldown pages
 - [x] Dark / Light theme toggle
 - [x] OWASP LLM Top 10 (2025) — 10 drilldown pages
-- [ ] OWASP Automotive Top 10
+- [x] OWASP Automotive Top 10 (Curated) — 10 drilldown pages
 - [ ] Search functionality
 - [ ] GitHub Pages deployment
 

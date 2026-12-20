@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTO-06 OTA Update Verification — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">Automotive Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">OTA Update Verification</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">AUTO-06 · RISK #6</span>
+    <h1>OTA Update Verification & Integrity</h1>
+    <p class="rank-change">Over-the-air updates are the primary mechanism for patching vehicle software at scale. <strong>Transport encryption alone cannot establish update authenticity</strong> — the ECU itself must verify signed metadata, image hashes, target hardware, freshness, and rollback policy.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">Uptane</span><span class="label">Standard</span></div>
+    <div class="stat-box"><span class="value">Signed</span><span class="label">Metadata</span></div>
+    <div class="stat-box"><span class="value">Rollback</span><span class="label">Protection</span></div>
+    <div class="stat-box"><span class="value">Critical</span><span class="label">Fleet Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>OTA updates let manufacturers patch security vulnerabilities, fix bugs, and add features across millions of vehicles without workshop visits. But a compromised OTA pipeline is catastrophic — it's the most scalable attack vector against a vehicle fleet.</p>
+      <p>OWASP references the Uptane standard for update verification and emphasizes that both OTA and workshop updates must be verified on the ECU itself:</p>
+      <ul>
+        <li><strong>Signed metadata:</strong> Update packages must include cryptographic signatures from the OEM's signing infrastructure</li>
+        <li><strong>Image hashes:</strong> The ECU verifies the firmware image hash matches the signed metadata before installation</li>
+        <li><strong>Target hardware:</strong> Updates must be bound to specific ECU hardware IDs to prevent cross-flashing</li>
+        <li><strong>Freshness:</strong> Timestamps or sequence numbers prevent replay of old (potentially vulnerable) firmware</li>
+        <li><strong>Rollback policy:</strong> Anti-rollback counters prevent downgrading to older vulnerable versions</li>
+        <li>Transport encryption (TLS) protects the channel but does not prove the update is genuine — a compromised server could serve malicious firmware over a valid TLS connection</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Compromised OTA Server</span>
+        <p>An attacker compromises the OEM's update distribution server and replaces a legitimate firmware image with a trojanized version. Without on-ECU signature verification (relying only on TLS), every vehicle that downloads the update installs malicious firmware — potentially affecting millions of vehicles.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Rollback to Vulnerable Version</span>
+        <p>An attacker intercepts the OTA update process and replays an older firmware package that contains known vulnerabilities. Without freshness checks and anti-rollback counters, the ECU accepts the downgrade — the attacker then exploits the known vulnerabilities.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Cross-ECU Flash Attack</span>
+        <p>An attacker crafts an update intended for the infotainment ECU but targets the ADAS ECU. Without target hardware validation, the safety-critical ADAS ECU installs incompatible firmware — causing unpredictable behavior in autonomous driving features.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Implement Uptane-compliant update verification — the ECU must verify signatures, hashes, target hardware, freshness, and rollback policy before installation</li>
+        <li>Separate transport encryption from update authenticity — TLS protects the channel, signatures prove the content is genuine</li>
+        <li>Use hardware-backed signing infrastructure with HSMs for the OEM's code-signing keys</li>
+        <li>Implement anti-rollback counters that increment with each update and are stored in tamper-resistant hardware</li>
+        <li>Bind updates to specific ECU hardware identifiers to prevent cross-flashing</li>
+        <li>Plan safe recovery from interrupted installations using authenticated recovery firmware without bypassing rollback protections</li>
+        <li>Only activate updates under agreed safe vehicle conditions (parked, engine off, battery sufficient)</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Standards &amp; References</h2>
+      <div class="cwe-tags">
+        <span>Uptane Standard 2.1.0 §5.4.3</span>
+        <span>OWASP Supply Chain Security Cheat Sheet</span>
+        <span>NHTSA Best Practices §6</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="auto05-secure-boot.html"><span class="dir">← Previous</span><span class="name">AUTO-05: Secure Boot</span></a>
+    <a class="next" href="auto07-command-authorization.html"><span class="dir">Next →</span><span class="name">AUTO-07: Command Authorization</span></a>
+  </nav>
+
+  <footer>Built by Saroj Dalwani &middot; VulnPedia &copy; 2026</footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

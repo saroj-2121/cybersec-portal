@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTO-04 Input Validation — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">Automotive Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Input Validation</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">AUTO-04 · RISK #4</span>
+    <h1>Input Validation & State-Aware Controls</h1>
+    <p class="rank-change">Inputs must be validated for message lengths, types, ranges, and <strong>whether the action is allowed in the current vehicle state</strong>. Authentication does not establish that a sensor reading is physically correct.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">Format</span><span class="label">Validation Layer</span></div>
+    <div class="stat-box"><span class="value">Range</span><span class="label">Validation Layer</span></div>
+    <div class="stat-box"><span class="value">State</span><span class="label">Validation Layer</span></div>
+    <div class="stat-box"><span class="value">High</span><span class="label">Safety Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>Even authenticated and authorized messages can be harmful if the requested action is invalid for the vehicle's current operating state. OWASP emphasizes that inputs must be checked for message lengths, types, ranges, and vehicle-state context — this applies even to authenticated inputs from trusted ECUs.</p>
+      <ul>
+        <li><strong>Format validation:</strong> Check message lengths, data types, and structure against expected schemas</li>
+        <li><strong>Range validation:</strong> Verify values fall within physically possible ranges (e.g., a speed sensor reading of 999 km/h is invalid)</li>
+        <li><strong>State-aware validation:</strong> Check whether the action is safe for the current vehicle state (e.g., shifting to reverse at highway speed, activating park assist while parked)</li>
+        <li>Authentication does not establish that a sensor reading is physically correct — a compromised temperature sensor can send authenticated but falsified readings</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Malformed UDS Diagnostic Request</span>
+        <p>An attacker sends an oversized Unified Diagnostic Services (UDS) request to an ECU via the OBD-II port. The ECU's parser doesn't validate message length, causing a buffer overflow that grants the attacker code execution on the ECU — from there, they can send crafted CAN messages.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — State-Inappropriate Command</span>
+        <p>A compromised telematics module sends an authenticated "unlock doors" command while the vehicle is traveling at highway speed. Without state-aware validation, the body control module executes the command — creating a safety hazard for occupants.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Spoofed Sensor Range Violation</span>
+        <p>An attacker injects CAN frames with a wheel speed sensor reading of 0 km/h while the vehicle is moving. The ABS ECU accepts this physically impossible reading and disengages anti-lock braking — believing the vehicle is stationary. Range and plausibility checks would catch this.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Validate all inputs for message length, data type, and structure — reject malformed messages before processing</li>
+        <li>Implement range checks against physically plausible values for sensor data and actuator commands</li>
+        <li>Add vehicle-state context validation — reject commands that are unsafe for the current operational mode (driving, parked, charging)</li>
+        <li>Apply input validation even to authenticated messages — authentication proves identity, not intent or physical correctness</li>
+        <li>Implement plausibility cross-checks — compare sensor readings across redundant sources to detect spoofed values</li>
+        <li>Define and enforce safe failure behavior for rejected inputs — coordinate with safety engineers</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Standards &amp; References</h2>
+      <div class="cwe-tags">
+        <span>OWASP Input Validation Cheat Sheet</span>
+        <span>ISO 26262 Functional Safety</span>
+        <span>NHTSA Best Practices §5</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="auto03-vehicle-to-cloud-security.html"><span class="dir">← Previous</span><span class="name">AUTO-03: Vehicle-to-Cloud Security</span></a>
+    <a class="next" href="auto05-secure-boot.html"><span class="dir">Next →</span><span class="name">AUTO-05: Secure Boot</span></a>
+  </nav>
+
+  <footer>Built by Saroj Dalwani &middot; VulnPedia &copy; 2026</footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTO-01 Trust Zone Separation — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">Automotive Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Trust Zone Separation</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">AUTO-01 · RISK #1</span>
+    <h1>Trust Zone Separation & Network Segmentation</h1>
+    <p class="rank-change">The foundational automotive security control. Failure to isolate <strong>infotainment, telematics, and diagnostic interfaces</strong> from safety-critical domains (braking, steering, powertrain) lets attackers pivot from a compromised Bluetooth stack to full vehicle control.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">CAN</span><span class="label">Bus at Risk</span></div>
+    <div class="stat-box"><span class="value">Ethernet</span><span class="label">Bus at Risk</span></div>
+    <div class="stat-box"><span class="value">Gateway</span><span class="label">Key Control</span></div>
+    <div class="stat-box"><span class="value">Critical</span><span class="label">Safety Impact</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>Modern vehicles contain 70–150 ECUs communicating across multiple bus networks. Without proper segmentation, a compromise in one domain (e.g., infotainment via a malicious Bluetooth pairing or USB device) can reach safety-critical systems like braking, steering, and powertrain ECUs.</p>
+      <p>OWASP's Automotive Security Cheat Sheet calls for isolating infotainment, wireless connectivity, and diagnostic interfaces away from safety-critical controls. Only required message flows should pass through gateways.</p>
+      <ul>
+        <li>Vehicle networks typically include: CAN (powertrain, chassis), LIN (body electronics), FlexRay (safety-critical), Automotive Ethernet (ADAS, infotainment)</li>
+        <li>A central gateway ECU should enforce message filtering between domains — only whitelisted messages cross boundaries</li>
+        <li>Segmentation limits a compromise's reach but does not authenticate messages within a segment</li>
+        <li>Flat network architectures where all ECUs share a single CAN bus are the most dangerous configuration</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Jeep Cherokee Remote Takeover (2015)</span>
+        <p>Researchers Charlie Miller and Chris Valasek exploited the Uconnect infotainment system's cellular connection to gain access to the vehicle's CAN bus. Because the infotainment and powertrain networks were not properly segmented, they remotely controlled steering, braking, and transmission on a moving Jeep Cherokee — leading to a 1.4 million vehicle recall.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Bluetooth to CAN Pivot</span>
+        <p>An attacker exploits a vulnerability in the head unit's Bluetooth stack to gain code execution on the infotainment ECU. Without gateway filtering, the compromised ECU can send arbitrary CAN frames to the powertrain bus — injecting spoofed brake or throttle commands.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Malicious OBD-II Dongle</span>
+        <p>A compromised aftermarket OBD-II dongle (insurance telematics, fleet tracker) has direct access to the diagnostic CAN bus. Without segmentation, it can reach safety-critical ECUs and inject malicious frames — the dongle acts as a bridge from the external network to the vehicle's core systems.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Implement a central gateway ECU that filters all inter-domain messages — only whitelisted message IDs should cross trust boundaries</li>
+        <li>Physically separate safety-critical CAN buses from infotainment and telematics buses</li>
+        <li>Use Automotive Ethernet with VLAN segmentation for high-bandwidth domains (ADAS, cameras)</li>
+        <li>Apply defense in depth — segmentation alone is not enough; combine with message authentication (SecOC) within each domain</li>
+        <li>Start with a threat model mapping external connections, diagnostic access, sensitive data, and paths to safety-critical functions</li>
+        <li>Coordinate with safety engineers on failure behavior — automatically shutting down a moving vehicle can introduce danger</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Standards &amp; References</h2>
+      <div class="cwe-tags">
+        <span>OWASP Automotive Security Cheat Sheet</span>
+        <span>NHTSA Cybersecurity Best Practices</span>
+        <span>ISO 21434 Road Vehicle Cybersecurity</span>
+        <span>UNECE WP.29 R155</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="index.html"><span class="dir">← Back</span><span class="name">Automotive Top 10 Overview</span></a>
+    <a class="next" href="auto02-can-bus-authentication.html"><span class="dir">Next →</span><span class="name">AUTO-02: CAN Bus Authentication</span></a>
+  </nav>
+
+  <footer>Built by Saroj Dalwani &middot; VulnPedia &copy; 2026</footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

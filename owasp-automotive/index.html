@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OWASP Automotive Security Top 10 — VulnPedia</title>
+  <meta name="description" content="Top 10 Automotive Security Risks curated from the OWASP Automotive Security Cheat Sheet — covering ECUs, CAN bus, OTA updates, and connected vehicle systems." />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="../owasp-llm/index.html">LLM Top 10</a></li>
+        <li><a href="index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+  </nav>
+
+  <section class="page-hero">
+    <span class="year-tag">OWASP AUTOMOTIVE SECURITY · CURATED TOP 10</span>
+    <h1><span class="emoji">🚗</span>OWASP Automotive Security Top 10 Risks</h1>
+    <p>
+      The most critical security risks in connected vehicle systems — curated from
+      the OWASP Automotive Security Cheat Sheet and NHTSA best practices. Click any
+      card for the full breakdown — threat context, attack scenarios, and mitigation guidance.
+    </p>
+  </section>
+
+  <section class="vuln-grid">
+    <a class="vuln-card" href="auto01-trust-zone-separation.html">
+      <span class="rank-pill">#1</span>
+      <span class="vuln-code">AUTO-01</span>
+      <h3>Trust Zone Separation & Network Segmentation</h3>
+      <p>Failure to isolate infotainment and wireless interfaces from safety-critical controls lets attackers pivot across vehicle domains.</p>
+    </a>
+
+    <a class="vuln-card" href="auto02-can-bus-authentication.html">
+      <span class="rank-pill">#2</span>
+      <span class="vuln-code">AUTO-02</span>
+      <h3>CAN Bus Message Authentication</h3>
+      <p>Standard CAN lacks sender authentication — any node on the bus can spoof safety-critical messages like braking and steering.</p>
+    </a>
+
+    <a class="vuln-card" href="auto03-vehicle-to-cloud-security.html">
+      <span class="rank-pill">#3</span>
+      <span class="vuln-code">AUTO-03</span>
+      <h3>Vehicle-to-Cloud Communication Security</h3>
+      <p>Weak TLS configuration or missing vehicle authentication lets attackers intercept commands or impersonate backend services.</p>
+    </a>
+
+    <a class="vuln-card" href="auto04-input-validation.html">
+      <span class="rank-pill">#4</span>
+      <span class="vuln-code">AUTO-04</span>
+      <h3>Input Validation & State-Aware Controls</h3>
+      <p>Even authenticated messages can be harmful if the action is invalid for the current vehicle state — validation must check context, not just format.</p>
+    </a>
+
+    <a class="vuln-card" href="auto05-secure-boot.html">
+      <span class="rank-pill">#5</span>
+      <span class="vuln-code">AUTO-05</span>
+      <h3>Secure Boot & Chain of Trust</h3>
+      <p>Without a hardware-rooted trust chain, attackers can flash malicious firmware that persists across reboots and updates.</p>
+    </a>
+
+    <a class="vuln-card" href="auto06-ota-update-verification.html">
+      <span class="rank-pill">#6</span>
+      <span class="vuln-code">AUTO-06</span>
+      <h3>OTA Update Verification & Integrity</h3>
+      <p>Unsigned or weakly verified OTA updates let attackers push malicious firmware to entire vehicle fleets remotely.</p>
+    </a>
+
+    <a class="vuln-card" href="auto07-command-authorization.html">
+      <span class="rank-pill">#7</span>
+      <span class="vuln-code">AUTO-07</span>
+      <h3>Vehicle Command Authorization</h3>
+      <p>Missing per-vehicle, per-action authorization lets previous owners, unauthorized apps, or attackers remotely control vehicles.</p>
+    </a>
+
+    <a class="vuln-card" href="auto08-diagnostic-interface-hardening.html">
+      <span class="rank-pill">#8</span>
+      <span class="vuln-code">AUTO-08</span>
+      <h3>Diagnostic & Debug Interface Hardening</h3>
+      <p>Production vehicles shipping with active debug ports or unauthenticated OBD-II access give attackers direct ECU access.</p>
+    </a>
+
+    <a class="vuln-card" href="auto09-key-and-data-protection.html">
+      <span class="rank-pill">#9</span>
+      <span class="vuln-code">AUTO-09</span>
+      <h3>Cryptographic Key & Data Protection</h3>
+      <p>Fleet-wide shared secrets and software-only key storage let one compromised vehicle expose the entire fleet.</p>
+    </a>
+
+    <a class="vuln-card" href="auto10-security-testing-and-lifecycle.html">
+      <span class="rank-pill">#10</span>
+      <span class="vuln-code">AUTO-10</span>
+      <h3>Security Testing & Vulnerability Lifecycle</h3>
+      <p>Skipping adversarial testing and lacking patch management for fielded ECUs leaves known vulnerabilities exploitable for years.</p>
+    </a>
+  </section>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
