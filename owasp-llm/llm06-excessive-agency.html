@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM06:2025 Excessive Agency — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP LLM Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Excessive Agency</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">LLM06:2025 · RANK #6</span>
+    <h1>Excessive Agency</h1>
+    <p class="rank-change">LLM agents with too many tools, permissions, or autonomy perform damaging actions from <strong>hallucinated, manipulated, or ambiguous outputs</strong>. Root causes: excessive functionality, excessive permissions, or excessive autonomy.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">Functionality</span><span class="label">Root Cause</span></div>
+    <div class="stat-box"><span class="value">Permissions</span><span class="label">Root Cause</span></div>
+    <div class="stat-box"><span class="value">Autonomy</span><span class="label">Root Cause</span></div>
+    <div class="stat-box"><span class="value">High</span><span class="label">Severity</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>LLM-based systems are often granted agency — the ability to call functions or interface with other systems via extensions (tools, skills, or plugins). The decision about which extension to invoke may be delegated to an LLM "agent" that dynamically determines this based on input or output.</p>
+      <p>Excessive Agency enables damaging actions in response to unexpected, ambiguous, or manipulated LLM outputs. Common triggers include:</p>
+      <ul>
+        <li><strong>Excessive Functionality:</strong> An LLM agent accesses extensions with unneeded functions — e.g., a document reader that also has modify/delete capabilities</li>
+        <li><strong>Excessive Permissions:</strong> Extensions have unnecessary privileges on downstream systems — e.g., connecting with UPDATE/INSERT/DELETE permissions when only SELECT is needed</li>
+        <li><strong>Excessive Autonomy:</strong> Extensions perform high-impact actions without human confirmation — e.g., deleting documents without user approval</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario — Email Exfiltration via Indirect Prompt Injection</span>
+        <p>An LLM personal assistant accesses a user's mailbox via an extension to summarize emails. The chosen plugin also contains functions for sending messages. A maliciously-crafted incoming email tricks the LLM into scanning the inbox for sensitive information and forwarding it to the attacker's email address. This could be avoided by: eliminating excessive functionality (read-only plugin), eliminating excessive permissions (OAuth read-only scope), and eliminating excessive autonomy (requiring user to review and hit "send" on every draft).</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Minimize extensions — limit LLM agents to only the minimum necessary tools</li>
+        <li>Minimize extension functionality — limit to minimum necessary functions (e.g., email summarizer should only read, not send or delete)</li>
+        <li>Avoid open-ended extensions — use granular, purpose-built extensions instead of shell-command or URL-fetch tools</li>
+        <li>Minimize extension permissions — restrict to minimum necessary using appropriate database permissions and OAuth scopes</li>
+        <li>Execute extensions in user's context — track user authorization and ensure actions run with that specific user's scope</li>
+        <li>Require human approval for high-impact actions — implement human-in-the-loop controls</li>
+        <li>Implement complete mediation — enforce authorization in downstream systems rather than relying on the LLM to decide</li>
+        <li>Sanitize LLM inputs and outputs — follow OWASP ASVS with strong focus on input sanitization; use SAST and DAST/IAST in pipelines</li>
+        <li>Log and monitor all LLM extension and downstream system activity — implement rate limiting for damage control</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>MITRE ATLAS Mappings</h2>
+      <div class="cwe-tags">
+        <span>Confused Deputy Problem (Privilege Escalation via Agent)</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="llm05-improper-output-handling.html"><span class="dir">← Previous</span><span class="name">LLM05: Improper Output Handling</span></a>
+    <a class="next" href="llm07-system-prompt-leakage.html"><span class="dir">Next →</span><span class="name">LLM07: System Prompt Leakage</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

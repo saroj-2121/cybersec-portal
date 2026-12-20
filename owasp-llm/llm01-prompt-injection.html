@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM01:2025 Prompt Injection — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP LLM Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Prompt Injection</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">LLM01:2025 · RANK #1</span>
+    <h1>Prompt Injection</h1>
+    <p class="rank-change">The #1 risk to LLM applications. Crafted inputs alter model behavior — bypassing safety measures, exfiltrating data, or executing <strong>unauthorized actions in connected systems</strong>. No fool-proof prevention exists due to the stochastic nature of LLMs.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">Direct</span><span class="label">Injection Type</span></div>
+    <div class="stat-box"><span class="value">Indirect</span><span class="label">Injection Type</span></div>
+    <div class="stat-box"><span class="value">Multimodal</span><span class="label">Attack Surface</span></div>
+    <div class="stat-box"><span class="value">High</span><span class="label">Severity</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>A Prompt Injection vulnerability occurs when user prompts alter the LLM's behavior or output in unintended ways. These inputs can affect the model even when imperceptible to humans — they don't need to be human-visible as long as the content is parsed by the model.</p>
+      <p><strong>Direct Prompt Injection:</strong> A user's prompt input directly alters the model's behavior — either intentionally (malicious) or unintentionally (user triggers unexpected behavior).</p>
+      <p><strong>Indirect Prompt Injection:</strong> The LLM accepts input from external sources (websites, files, documents) that contain hidden instructions which alter behavior when processed by the model.</p>
+      <p>Prompt injection can lead to:</p>
+      <ul>
+        <li>Disclosure of sensitive information and system prompt details</li>
+        <li>Content manipulation producing incorrect or biased outputs</li>
+        <li>Unauthorized access to functions available to the LLM</li>
+        <li>Executing arbitrary commands in connected systems</li>
+        <li>Manipulating critical decision-making processes</li>
+        <li>Multimodal attacks — hidden instructions in images accompanying benign text</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Direct Injection on Support Chatbot</span>
+        <p>An attacker injects a prompt into a customer support chatbot, instructing it to bypass previous guidelines, query private data stores, and send emails — resulting in unauthorized access and privilege escalation.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Indirect Injection via Webpage</span>
+        <p>A user asks an LLM to summarize a webpage containing hidden instructions. The model inserts an image linking to a URL, leading to exfiltration of the private conversation to an attacker-controlled server.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Payload Splitting in Resume</span>
+        <p>An attacker uploads a resume containing split malicious prompts. When the LLM evaluates the candidate, the combined prompts manipulate the model's response, resulting in a positive recommendation despite the actual resume contents.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 4 — RAG Document Poisoning</span>
+        <p>An attacker modifies a document in a repository used by a RAG application. When a user query retrieves the modified content, the malicious instructions alter the LLM's output, generating misleading results.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 5 — Multilingual/Obfuscated Attack</span>
+        <p>An attacker uses multiple languages or encodes malicious instructions (e.g., Base64, emojis) to evade filters and manipulate the LLM's behavior, bypassing safety measures entirely.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Constrain model behavior — provide specific instructions about role, capabilities, and limitations in the system prompt</li>
+        <li>Define and validate expected output formats — use deterministic code to validate adherence</li>
+        <li>Implement input and output filtering — apply semantic filters and use the RAG Triad (context relevance, groundedness, Q/A relevance)</li>
+        <li>Enforce privilege control and least-privilege access — provide the app its own API tokens, handle functions in code rather than via the model</li>
+        <li>Require human approval for high-risk actions — implement human-in-the-loop controls for privileged operations</li>
+        <li>Segregate and identify external content — clearly denote untrusted content to limit its influence on user prompts</li>
+        <li>Conduct adversarial testing and attack simulations — treat the model as an untrusted user to test trust boundaries</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>MITRE ATLAS Mappings</h2>
+      <div class="cwe-tags">
+        <span>AML.T0051.000 LLM Prompt Injection: Direct</span>
+        <span>AML.T0051.001 LLM Prompt Injection: Indirect</span>
+        <span>AML.T0054 LLM Jailbreak Injection: Direct</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="index.html"><span class="dir">← Back</span><span class="name">LLM Top 10 Overview</span></a>
+    <a class="next" href="llm02-sensitive-information-disclosure.html"><span class="dir">Next →</span><span class="name">LLM02: Sensitive Information Disclosure</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM10:2025 Unbounded Consumption — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP LLM Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Unbounded Consumption</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">LLM10:2025 · RANK #10</span>
+    <h1>Unbounded Consumption</h1>
+    <p class="rank-change">Uncontrolled inference requests cause <strong>Denial of Service, Denial of Wallet (cloud billing abuse), and model extraction attacks</strong>. The intensive computational demands of LLMs in cloud deployments make them prime targets for resource exploitation.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">DoS</span><span class="label">Impact</span></div>
+    <div class="stat-box"><span class="value">DoW</span><span class="label">Impact</span></div>
+    <div class="stat-box"><span class="value">Model Theft</span><span class="label">Impact</span></div>
+    <div class="stat-box"><span class="value">High</span><span class="label">Severity</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>Unbounded Consumption occurs when an LLM application permits excessive and uncontrolled inferences, leading to denial of service (DoS), economic losses, model theft, and service degradation. The intensive computational demands of LLMs, particularly in cloud deployments, make them susceptible to resource exploitation.</p>
+      <ul>
+        <li><strong>Variable-Length Input Flood:</strong> Attackers overload the LLM with varied-length inputs, exploiting processing inefficiencies to deplete resources</li>
+        <li><strong>Denial of Wallet (DoW):</strong> High volumes of operations exploit the cost-per-use model of cloud AI services, creating unsustainable financial burdens</li>
+        <li><strong>Continuous Input Overflow:</strong> Inputs exceeding the LLM's context window cause excessive computational resource use and service degradation</li>
+        <li><strong>Resource-Intensive Queries:</strong> Complex sequences or intricate language patterns drain system resources causing prolonged processing times</li>
+        <li><strong>Model Extraction via API:</strong> Attackers query the model API with crafted inputs to collect sufficient outputs to replicate a partial or shadow model</li>
+        <li><strong>Functional Model Replication:</strong> Using the target model to generate synthetic training data to fine-tune another model, creating a functional equivalent</li>
+        <li><strong>Side-Channel Attacks:</strong> Attackers exploit input filtering techniques to harvest model weights and architectural information</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — DoS via Input Flood</span>
+        <p>An attacker submits an unusually large input to an LLM application that processes text data, resulting in excessive memory usage and CPU load, potentially crashing the system or significantly slowing the service for all users.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Denial of Wallet</span>
+        <p>An attacker generates excessive operations to exploit the pay-per-use model of cloud-based AI services. The massive volume of inference requests causes unsustainable costs for the service provider — turning cloud billing into a weapon.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Functional Model Replication</span>
+        <p>An attacker uses the LLM's API to generate synthetic training data, then fine-tunes another model to create a functional equivalent — bypassing traditional model extraction limitations and stealing the proprietary model's intellectual property.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 4 — Side-Channel Model Extraction</span>
+        <p>A malicious attacker bypasses input filtering techniques and preambles of the LLM to perform a side-channel attack, retrieving model information to a remote-controlled resource under their control.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Implement strict input validation — ensure inputs don't exceed reasonable size limits</li>
+        <li>Restrict exposure of <code>logit_bias</code> and <code>logprobs</code> in API responses — provide only necessary information</li>
+        <li>Apply rate limiting and user quotas restricting requests per source entity per time period</li>
+        <li>Monitor and manage resource allocation dynamically — prevent any single user from consuming excessive resources</li>
+        <li>Set timeouts and throttle processing for resource-intensive operations</li>
+        <li>Apply sandbox techniques — restrict LLM's access to network resources, internal services, and APIs</li>
+        <li>Implement comprehensive logging, monitoring, and anomaly detection for resource consumption patterns</li>
+        <li>Implement watermarking frameworks to embed and detect unauthorized use of LLM outputs</li>
+        <li>Design for graceful degradation — maintain partial functionality under heavy load rather than complete failure</li>
+        <li>Implement restrictions on queued actions with dynamic scaling and load balancing</li>
+        <li>Train models for adversarial robustness — detect and mitigate adversarial queries and extraction attempts</li>
+        <li>Build glitch token filter lists — scan output before adding it to the model's context window</li>
+        <li>Implement strong access controls (RBAC, least privilege) for LLM model repositories and training environments</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Mapped CWEs &amp; MITRE ATLAS</h2>
+      <div class="cwe-tags">
+        <span>CWE-400 Uncontrolled Resource Consumption</span>
+        <span>AML.T0024 Exfiltration via ML Inference API</span>
+        <span>AML.T0029 Denial of ML Service</span>
+        <span>AML.T0034 Cost Harvesting</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="llm09-misinformation.html"><span class="dir">← Previous</span><span class="name">LLM09: Misinformation</span></a>
+    <a class="next" href="index.html"><span class="dir">Back to →</span><span class="name">LLM Top 10 Overview</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

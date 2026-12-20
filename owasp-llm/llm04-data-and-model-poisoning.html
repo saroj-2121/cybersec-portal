@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM04:2025 Data and Model Poisoning — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP LLM Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Data and Model Poisoning</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">LLM04:2025 · RANK #4</span>
+    <h1>Data and Model Poisoning</h1>
+    <p class="rank-change">An integrity attack — tampered training data introduces <strong>backdoors, biases, and vulnerabilities</strong> that corrupt model behavior. Poisoned models can become "sleeper agents" that behave normally until a trigger activates malicious behavior.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">Pre-training</span><span class="label">Attack Stage</span></div>
+    <div class="stat-box"><span class="value">Fine-tuning</span><span class="label">Attack Stage</span></div>
+    <div class="stat-box"><span class="value">Embedding</span><span class="label">Attack Stage</span></div>
+    <div class="stat-box"><span class="value">High</span><span class="label">Severity</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>Data poisoning targets pre-training, fine-tuning, or embedding data to introduce vulnerabilities, backdoors, or biases. This can compromise model security, performance, or ethical behavior, resulting in harmful outputs or impaired capabilities.</p>
+      <p>Data poisoning is classified as an integrity attack since tampering with training data impacts the model's ability to make accurate predictions. Risks increase with external data sources that may contain unverified or malicious content.</p>
+      <ul>
+        <li>Malicious actors introduce harmful data during training using techniques like "Split-View Data Poisoning" or "Frontrunning Poisoning"</li>
+        <li>Backdoors may leave model behavior untouched until a trigger causes it to change — hard to test for and detect (sleeper agents)</li>
+        <li>Models from shared repositories carry additional risks such as malware embedded through malicious pickling</li>
+        <li>Users unknowingly inject sensitive or proprietary information during interactions, which could surface in subsequent outputs</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Training Data Manipulation</span>
+        <p>An attacker biases outputs by manipulating training data or using prompt injection techniques, spreading misinformation through the model's responses to legitimate queries.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Falsified Documents</span>
+        <p>A malicious actor or competitor creates falsified documents targeted for training. The model produces outputs reflecting those inaccuracies, spreading disinformation that appears credible.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Backdoor Trigger Insertion</span>
+        <p>An attacker uses poisoning techniques to insert a backdoor trigger into the model, potentially enabling authentication bypass, data exfiltration, or hidden command execution when the trigger is activated.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Track data origins and transformations using OWASP CycloneDX or ML-BOM — verify data legitimacy during all stages</li>
+        <li>Vet data vendors rigorously and validate model outputs against trusted sources to detect poisoning signs</li>
+        <li>Implement strict sandboxing to limit model exposure to unverified sources — use anomaly detection to filter adversarial data</li>
+        <li>Use data version control (DVC) to track changes in datasets and detect manipulation</li>
+        <li>Ensure sufficient infrastructure controls to prevent the model from accessing unintended data sources</li>
+        <li>Test model robustness with red team campaigns and adversarial techniques such as federated learning</li>
+        <li>Monitor training loss and analyze model behavior for poisoning signs — use thresholds to detect anomalous outputs</li>
+        <li>Integrate RAG and grounding techniques during inference to reduce hallucination risks</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>MITRE ATLAS Mappings</h2>
+      <div class="cwe-tags">
+        <span>AML.T0018 Backdoor ML Model</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="llm03-supply-chain.html"><span class="dir">← Previous</span><span class="name">LLM03: Supply Chain</span></a>
+    <a class="next" href="llm05-improper-output-handling.html"><span class="dir">Next →</span><span class="name">LLM05: Improper Output Handling</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

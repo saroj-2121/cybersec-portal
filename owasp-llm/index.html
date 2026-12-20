@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OWASP LLM Top 10 — VulnPedia</title>
+  <meta name="description" content="OWASP Top 10 for Large Language Model Applications:2025 — the most critical security risks to LLM-powered systems, explained end-to-end." />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+  </nav>
+
+  <section class="page-hero">
+    <span class="year-tag">OWASP LLM TOP 10 : 2025</span>
+    <h1><span class="emoji">🤖</span>OWASP LLM Application Top 10 Vulnerabilities</h1>
+    <p>
+      The most critical security risks unique to Large Language Model applications,
+      covering prompt injection, data poisoning, model theft, and more. Click any
+      card for the full breakdown — description, attack scenarios, and prevention guidance.
+    </p>
+  </section>
+
+  <section class="vuln-grid">
+    <a class="vuln-card" href="llm01-prompt-injection.html">
+      <span class="rank-pill">#1</span>
+      <span class="vuln-code">LLM01:2025</span>
+      <h3>Prompt Injection</h3>
+      <p>Crafted inputs alter LLM behavior in unintended ways — bypassing safety measures, exfiltrating data, or executing unauthorized actions.</p>
+    </a>
+
+    <a class="vuln-card" href="llm02-sensitive-information-disclosure.html">
+      <span class="rank-pill">#2</span>
+      <span class="vuln-code">LLM02:2025</span>
+      <h3>Sensitive Information Disclosure</h3>
+      <p>LLMs expose PII, credentials, or proprietary data through their outputs due to memorized training data or poor sanitization.</p>
+    </a>
+
+    <a class="vuln-card" href="llm03-supply-chain.html">
+      <span class="rank-pill">#3</span>
+      <span class="vuln-code">LLM03:2025</span>
+      <h3>Supply Chain</h3>
+      <p>Vulnerabilities in third-party models, training data, plugins, and deployment platforms compromise LLM integrity and security.</p>
+    </a>
+
+    <a class="vuln-card" href="llm04-data-and-model-poisoning.html">
+      <span class="rank-pill">#4</span>
+      <span class="vuln-code">LLM04:2025</span>
+      <h3>Data and Model Poisoning</h3>
+      <p>Tampered training data introduces backdoors, biases, or vulnerabilities that corrupt model behavior and outputs.</p>
+    </a>
+
+    <a class="vuln-card" href="llm05-improper-output-handling.html">
+      <span class="rank-pill">#5</span>
+      <span class="vuln-code">LLM05:2025</span>
+      <h3>Improper Output Handling</h3>
+      <p>LLM outputs passed to downstream systems without validation enable XSS, SQL injection, RCE, and privilege escalation.</p>
+    </a>
+
+    <a class="vuln-card" href="llm06-excessive-agency.html">
+      <span class="rank-pill">#6</span>
+      <span class="vuln-code">LLM06:2025</span>
+      <h3>Excessive Agency</h3>
+      <p>LLM agents granted too many tools, permissions, or autonomy perform harmful actions from hallucinated or manipulated outputs.</p>
+    </a>
+
+    <a class="vuln-card" href="llm07-system-prompt-leakage.html">
+      <span class="rank-pill">#7</span>
+      <span class="vuln-code">LLM07:2025</span>
+      <h3>System Prompt Leakage</h3>
+      <p>System prompts containing sensitive configuration, credentials, or business rules are extracted by attackers through crafted queries.</p>
+    </a>
+
+    <a class="vuln-card" href="llm08-vector-and-embedding-weaknesses.html">
+      <span class="rank-pill">#8</span>
+      <span class="vuln-code">LLM08:2025</span>
+      <h3>Vector and Embedding Weaknesses</h3>
+      <p>RAG systems with weak access controls or poisoned vector databases leak data across tenants or produce manipulated outputs.</p>
+    </a>
+
+    <a class="vuln-card" href="llm09-misinformation.html">
+      <span class="rank-pill">#9</span>
+      <span class="vuln-code">LLM09:2025</span>
+      <h3>Misinformation</h3>
+      <p>LLMs generate confident but fabricated content — hallucinated facts, fake legal cases, and unsafe code recommendations.</p>
+    </a>
+
+    <a class="vuln-card" href="llm10-unbounded-consumption.html">
+      <span class="rank-pill">#10</span>
+      <span class="vuln-code">LLM10:2025</span>
+      <h3>Unbounded Consumption</h3>
+      <p>Uncontrolled inference requests cause DoS, Denial of Wallet via cloud billing abuse, or enable model extraction attacks.</p>
+    </a>
+  </section>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -33,7 +33,7 @@
 |---------|-------------|
 | 🌐 **Web App Top 10** | OWASP Top 10:2025 — 10 vulnerabilities with full drilldowns |
 | 🔌 **API Security Top 10** | OWASP API Security:2023 — 10 API-specific risks end-to-end |
-| 🤖 **LLM Top 10** | _Coming soon_ — Prompt injection, insecure output handling & more |
+| 🤖 **LLM Top 10** | OWASP LLM Top 10:2025 — 10 LLM-specific risks with full drilldowns |
 | 🚗 **Automotive Top 10** | _Coming soon_ — ECU attacks, CAN bus exploits & more |
 | 🌙 **Dark / Light Mode** | Toggle with localStorage persistence |
 | 📱 **Responsive** | Works on desktop, tablet, and mobile |
@@ -62,18 +62,30 @@ cybersec-portal/
 │   ├── a08-software-data-integrity-failures.html
 │   ├── a09-security-logging-alerting-failures.html
 │   └── a10-mishandling-exceptional-conditions.html
-└── owasp-api/
-    ├── index.html          # API Top 10 overview grid (10 cards)
-    ├── api1-broken-object-level-authorization.html
-    ├── api2-broken-authentication.html
-    ├── api3-broken-object-property-level-authorization.html
-    ├── api4-unrestricted-resource-consumption.html
-    ├── api5-broken-function-level-authorization.html
-    ├── api6-unrestricted-access-to-sensitive-business-flows.html
-    ├── api7-server-side-request-forgery.html
-    ├── api8-security-misconfiguration.html
-    ├── api9-improper-inventory-management.html
-    └── api10-unsafe-consumption-of-apis.html
+├── owasp-api/
+│   ├── index.html          # API Top 10 overview grid (10 cards)
+│   ├── api1-broken-object-level-authorization.html
+│   ├── api2-broken-authentication.html
+│   ├── api3-broken-object-property-level-authorization.html
+│   ├── api4-unrestricted-resource-consumption.html
+│   ├── api5-broken-function-level-authorization.html
+│   ├── api6-unrestricted-access-to-sensitive-business-flows.html
+│   ├── api7-server-side-request-forgery.html
+│   ├── api8-security-misconfiguration.html
+│   ├── api9-improper-inventory-management.html
+│   └── api10-unsafe-consumption-of-apis.html
+└── owasp-llm/
+    ├── index.html          # LLM Top 10 overview grid (10 cards)
+    ├── llm01-prompt-injection.html
+    ├── llm02-sensitive-information-disclosure.html
+    ├── llm03-supply-chain.html
+    ├── llm04-data-and-model-poisoning.html
+    ├── llm05-improper-output-handling.html
+    ├── llm06-excessive-agency.html
+    ├── llm07-system-prompt-leakage.html
+    ├── llm08-vector-and-embedding-weaknesses.html
+    ├── llm09-misinformation.html
+    └── llm10-unbounded-consumption.html
 ```
 
 ---
@@ -122,6 +134,7 @@ All vulnerability data is sourced from official OWASP publications:
 |---------|--------|---------|
 | Web App Top 10 | [OWASP Top 10](https://top10.owasp.org/2025/) | 2025 |
 | API Security Top 10 | [OWASP API Security](https://api-security.owasp.org/editions/2023/en/0x00-header/) | 2023 |
+| LLM Top 10 | [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) | 2025 |
 
 ---
 
@@ -131,7 +144,7 @@ All vulnerability data is sourced from official OWASP publications:
 - [x] OWASP Web Application Top 10 (2025) — 10 drilldown pages
 - [x] OWASP API Security Top 10 (2023) — 10 drilldown pages
 - [x] Dark / Light theme toggle
-- [ ] OWASP LLM Top 10
+- [x] OWASP LLM Top 10 (2025) — 10 drilldown pages
 - [ ] OWASP Automotive Top 10
 - [ ] Search functionality
 - [ ] GitHub Pages deployment

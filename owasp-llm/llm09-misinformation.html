@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM09:2025 Misinformation — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP LLM Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Misinformation</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">LLM09:2025 · RANK #9</span>
+    <h1>Misinformation</h1>
+    <p class="rank-change">LLMs generate confident but fabricated content — <strong>hallucinated facts, fake legal cases, unsafe code recommendations</strong>, and misrepresented medical expertise. Overreliance by users amplifies the damage.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">Hallucination</span><span class="label">Primary Driver</span></div>
+    <div class="stat-box"><span class="value">Overreliance</span><span class="label">Amplifier</span></div>
+    <div class="stat-box"><span class="value">Legal/Medical</span><span class="label">High Risk Domain</span></div>
+    <div class="stat-box"><span class="value">High</span><span class="label">Severity</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>Misinformation from LLMs poses a core vulnerability for applications relying on accurate outputs. LLMs produce false or misleading information that appears credible, potentially causing security breaches, reputational damage, and legal liability.</p>
+      <p>Key risk patterns:</p>
+      <ul>
+        <li><strong>Factual Inaccuracies:</strong> The model produces incorrect statements leading to decisions based on false information — Air Canada's chatbot delivered misinformation to travelers, leading to a successful lawsuit</li>
+        <li><strong>Unsupported Claims:</strong> The model generates baseless assertions — ChatGPT fabricated fake legal cases, leading to significant issues in court</li>
+        <li><strong>Misrepresentation of Expertise:</strong> The model gives the illusion of understanding complex topics — chatbots were found to misrepresent health-related issues, suggesting uncertainty where there is none</li>
+        <li><strong>Unsafe Code Generation:</strong> The model suggests insecure or non-existent code libraries, introducing vulnerabilities — LLMs hallucinate package names that attackers then register as malware</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Package Hallucination Supply Chain Attack</span>
+        <p>Attackers experiment with popular coding assistants to find commonly hallucinated package names. After identifying frequently suggested but nonexistent libraries, they publish malicious packages with those names to widely used repositories. Developers unknowingly integrate these poisoned packages, allowing attackers to gain unauthorized access, inject malicious code, or establish backdoors.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Medical Chatbot Liability (Real Case)</span>
+        <p>A company provides a chatbot for medical diagnosis without ensuring sufficient accuracy. The chatbot provides poor information, leading to harmful consequences for patients. The company is successfully sued for damages — no malicious attacker was needed, just insufficient oversight and reliability of the LLM system.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Use Retrieval-Augmented Generation (RAG) — enhance reliability by retrieving verified information from trusted external databases during response generation</li>
+        <li>Fine-tune models using parameter-efficient tuning (PET) and chain-of-thought prompting to reduce misinformation incidence</li>
+        <li>Encourage cross-verification with trusted external sources — implement human oversight and fact-checking for critical information</li>
+        <li>Implement automatic validation mechanisms — tools to automatically validate key outputs in high-stakes environments</li>
+        <li>Communicate risks clearly to users — including potential for misinformation and limitations of AI-generated content</li>
+        <li>Establish secure coding practices to prevent integration of vulnerabilities from incorrect code suggestions</li>
+        <li>Design APIs and UIs that encourage responsible use — content filters, clearly label AI-generated content, inform users on reliability limitations</li>
+        <li>Provide comprehensive training for users on LLM limitations, including independent verification and critical thinking</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>MITRE ATLAS Mappings</h2>
+      <div class="cwe-tags">
+        <span>AML.T0048.002 Societal Harm</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="llm08-vector-and-embedding-weaknesses.html"><span class="dir">← Previous</span><span class="name">LLM08: Vector and Embedding Weaknesses</span></a>
+    <a class="next" href="llm10-unbounded-consumption.html"><span class="dir">Next →</span><span class="name">LLM10: Unbounded Consumption</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

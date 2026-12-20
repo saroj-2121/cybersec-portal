@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM07:2025 System Prompt Leakage — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP LLM Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">System Prompt Leakage</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">LLM07:2025 · RANK #7</span>
+    <h1>System Prompt Leakage</h1>
+    <p class="rank-change">System prompts guiding LLM behavior can embed <strong>API keys, database credentials, role structures, and business rules</strong> that attackers extract through crafted queries. The core principle: system prompts should never be treated as secrets.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">Credentials</span><span class="label">Exposure Risk</span></div>
+    <div class="stat-box"><span class="value">Business Rules</span><span class="label">Exposure Risk</span></div>
+    <div class="stat-box"><span class="value">Roles/Permissions</span><span class="label">Exposure Risk</span></div>
+    <div class="stat-box"><span class="value">Medium</span><span class="label">Severity</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>System prompts are designed to guide LLM behavior per application requirements, but they may inadvertently embed secrets. The system prompt should not be considered a secret, nor should it be used as a security control — sensitive data like credentials and connection strings must not appear in prompt language.</p>
+      <p>Key risk categories:</p>
+      <ul>
+        <li><strong>Sensitive Functionality Exposure:</strong> System prompts may reveal API keys, database credentials, or user tokens that attackers extract for unauthorized access</li>
+        <li><strong>Internal Rules Exposure:</strong> Prompts may disclose decision-making processes — e.g., a banking chatbot revealing transaction limits ($5,000/day) gives attackers a roadmap</li>
+        <li><strong>Filtering Criteria Disclosure:</strong> Revealing content filtering rules gives attackers a blueprint for circumvention</li>
+        <li><strong>Permissions and Role Disclosure:</strong> Exposing internal role structures (e.g., "admin role grants full access to modify user records") enables privilege escalation</li>
+      </ul>
+      <p>Even without exact wording disclosure, attackers interacting with the system will almost certainly determine many guardrails and formatting restrictions by sending inputs and observing outputs.</p>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Credential Theft via Prompt Leak</span>
+        <p>An LLM's system prompt contains credentials for a tool it accesses (e.g., database connection string, API key). The prompt is leaked to an attacker through crafted queries, who then uses those credentials for unauthorized purposes elsewhere in the infrastructure.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Safety Bypass via Extracted Rules</span>
+        <p>An LLM's system prompt prohibits offensive content generation, external links, and code execution. An attacker extracts the full prompt text, then uses targeted prompt injection techniques to bypass each specific instruction, facilitating a remote code execution attack.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Separate sensitive data from system prompts — never embed API keys, auth keys, database names, user roles, or permission structures directly in prompts</li>
+        <li>Avoid reliance on system prompts for strict behavior control — detecting and preventing harmful content should be done in external systems</li>
+        <li>Deploy guardrails outside the LLM itself — an independent inspection system checking output compliance is preferable to training behavior into the model</li>
+        <li>Ensure security controls are enforced independently from the LLM — privilege separation, authorization, and access bounds must occur deterministically and auditably</li>
+        <li>Use multiple agents with least privileges for tasks requiring different access levels</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>MITRE ATLAS Mappings</h2>
+      <div class="cwe-tags">
+        <span>AML.T0051.000 LLM Prompt Injection: Direct (Meta Prompt Extraction)</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="llm06-excessive-agency.html"><span class="dir">← Previous</span><span class="name">LLM06: Excessive Agency</span></a>
+    <a class="next" href="llm08-vector-and-embedding-weaknesses.html"><span class="dir">Next →</span><span class="name">LLM08: Vector and Embedding Weaknesses</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

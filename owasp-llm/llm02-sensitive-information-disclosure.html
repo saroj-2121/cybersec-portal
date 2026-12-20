@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM02:2025 Sensitive Information Disclosure — VulnPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Vuln<span>Pedia</span></a></div>
+      <ul class="nav-links">
+        <li><a href="../owasp-web/index.html">Web Top 10</a></li>
+        <li><a href="../owasp-api/index.html">API Top 10</a></li>
+        <li><a href="index.html">LLM Top 10</a></li>
+        <li><a href="../owasp-automotive/index.html">Automotive Top 10</a></li>
+      </ul>
+      <button id="theme-toggle">☀️ Light</button>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="index.html">OWASP LLM Top 10</a>
+    <span class="sep">/</span>
+    <span class="current">Sensitive Information Disclosure</span>
+  </nav>
+
+  <header class="vuln-detail-header">
+    <span class="vuln-code-badge">LLM02:2025 · RANK #2</span>
+    <h1>Sensitive Information Disclosure</h1>
+    <p class="rank-change">LLMs can expose <strong>PII, financial details, health records, credentials, and proprietary algorithms</strong> through their outputs — causing unauthorized access, privacy violations, and intellectual property breaches.</p>
+  </header>
+
+  <section class="stat-strip">
+    <div class="stat-box"><span class="value">PII</span><span class="label">Data at Risk</span></div>
+    <div class="stat-box"><span class="value">Credentials</span><span class="label">Data at Risk</span></div>
+    <div class="stat-box"><span class="value">IP/Algorithms</span><span class="label">Data at Risk</span></div>
+    <div class="stat-box"><span class="value">High</span><span class="label">Severity</span></div>
+  </section>
+
+  <section class="vuln-body">
+    <div class="vuln-section">
+      <h2>What It Is</h2>
+      <p>Sensitive information can affect both the LLM and its application context. LLMs embedded in applications carry the risk of exposing sensitive data, proprietary algorithms, or confidential details through their output. Users may also unknowingly provide sensitive data during interactions that later surfaces in model output.</p>
+      <ul>
+        <li><strong>PII Leakage:</strong> Personal identifiable information gets disclosed during LLM interactions</li>
+        <li><strong>Proprietary Algorithm Exposure:</strong> Misconfigured outputs reveal proprietary algorithms, enabling model inversion attacks where attackers reconstruct inputs (e.g., the "Proof Pudding" attack CVE-2019-20634)</li>
+        <li><strong>Sensitive Business Data:</strong> Generated responses may inadvertently contain confidential business information</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Attack Scenarios</h2>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 1 — Unintentional Data Exposure</span>
+        <p>A user receives a response containing another user's personal data because of inadequate data sanitization in the training pipeline. The LLM has memorized sensitive training examples and reproduces them in output.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 2 — Targeted Prompt Injection</span>
+        <p>An attacker bypasses input filters to extract sensitive information from the model through carefully crafted prompts that exploit the model's tendency to be helpful and complete patterns from its training data.</p>
+      </div>
+      <div class="scenario-box">
+        <span class="scenario-label">Scenario 3 — Training Data Leak</span>
+        <p>Negligent inclusion of sensitive data in training leads to its disclosure in model outputs. Samsung employees inadvertently leaked proprietary source code by pasting it into ChatGPT, which memorized the data.</p>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <h2>Prevention &amp; Mitigation</h2>
+      <ul class="checklist">
+        <li>Integrate data sanitization techniques — scrub or mask sensitive content before training to prevent user data from entering the model</li>
+        <li>Apply robust input validation — strict validation methods to detect and filter potentially harmful or sensitive data inputs</li>
+        <li>Enforce strict access controls based on least privilege — grant only data necessary for each user or process</li>
+        <li>Restrict data sources — limit model access to external data; ensure runtime data orchestration is securely managed</li>
+        <li>Utilize federated learning — train with decentralized data across multiple servers/devices to minimize centralized collection</li>
+        <li>Incorporate differential privacy — add noise to data or outputs, making reverse-engineering of individual data points difficult</li>
+        <li>Conceal system preamble — limit users' ability to override or access initial system settings</li>
+        <li>Use homomorphic encryption — enables secure data analysis keeping data confidential during model processing</li>
+        <li>Implement tokenization and redaction — preprocess and sanitize sensitive information using pattern matching before processing</li>
+      </ul>
+    </div>
+
+    <div class="vuln-section">
+      <h2>MITRE ATLAS Mappings</h2>
+      <div class="cwe-tags">
+        <span>AML.T0024.000 Infer Training Data Membership</span>
+        <span>AML.T0024.001 Invert ML Model</span>
+        <span>AML.T0024.002 Extract ML Model</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="vuln-pagination">
+    <a class="prev" href="llm01-prompt-injection.html"><span class="dir">← Previous</span><span class="name">LLM01: Prompt Injection</span></a>
+    <a class="next" href="llm03-supply-chain.html"><span class="dir">Next →</span><span class="name">LLM03: Supply Chain</span></a>
+  </nav>
+
+  <footer>
+    Built by Saroj Dalwani &middot; VulnPedia &copy; 2026
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
